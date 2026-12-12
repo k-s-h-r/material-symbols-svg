@@ -1,17 +1,17 @@
 {
-  "timestamp": "2026-11-16T10:40:21.634Z",
+  "timestamp": "2026-12-12T07:27:43.009Z",
   "marella_material_symbols_package": "@material-symbols/svg-100",
-  "marella_material_symbols_version": "0.49.0",
+  "marella_material_symbols_version": "0.51.0",
   "marella_package_versions": {
-    "svg-100": "0.49.0",
-    "svg-200": "0.49.0",
-    "svg-300": "0.49.0",
-    "svg-400": "0.49.0",
-    "svg-500": "0.49.0",
-    "svg-600": "0.49.0",
-    "svg-700": "0.49.0"
+    "svg-100": "0.51.0",
+    "svg-200": "0.51.0",
+    "svg-300": "0.51.0",
+    "svg-400": "0.51.0",
+    "svg-500": "0.51.0",
+    "svg-600": "0.51.0",
+    "svg-700": "0.51.0"
   },
-  "total_icons": 3945,
-  "last_updated": "2026-11-16T10:40:21.635Z",
+  "total_icons": 3949,
+  "last_updated": "2026-12-12T07:27:43.010Z",
   "version_mismatch_detected": false
 }

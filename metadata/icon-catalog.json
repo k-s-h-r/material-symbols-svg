@@ -891,6 +891,20 @@
       "symbols"
     ]
   },
+  "ai_glasses": {
+    "iconName": "AiGlasses",
+    "categories": [
+      "device",
+      "symbols"
+    ]
+  },
+  "ai_glasses_sound": {
+    "iconName": "AiGlassesSound",
+    "categories": [
+      "device",
+      "symbols"
+    ]
+  },
   "air": {
     "iconName": "Air",
     "categories": [
@@ -2412,13 +2426,6 @@
       "symbols"
     ]
   },
-  "backup": {
-    "iconName": "Backup",
-    "categories": [
-      "action",
-      "symbols"
-    ]
-  },
   "backup_table": {
     "iconName": "BackupTable",
     "categories": [
@@ -2963,6 +2970,27 @@
     "iconName": "BeachAccess",
     "categories": [
       "places",
+      "symbols"
+    ]
+  },
+  "beam_high": {
+    "iconName": "BeamHigh",
+    "categories": [
+      "action",
+      "symbols"
+    ]
+  },
+  "beam_low": {
+    "iconName": "BeamLow",
+    "categories": [
+      "action",
+      "symbols"
+    ]
+  },
+  "beam_mid": {
+    "iconName": "BeamMid",
+    "categories": [
+      "action",
       "symbols"
     ]
   },
@@ -4798,6 +4826,12 @@
     "iconName": "ChessQueen",
     "categories": [
       "content",
+      "symbols"
+    ]
+  },
+  "chess_queen_off": {
+    "iconName": "ChessQueenOff",
+    "categories": [
       "symbols"
     ]
   },
@@ -8306,18 +8340,6 @@
     "iconName": "Eyeglasses",
     "categories": [
       "symbols"
-    ]
-  },
-  "eyeglasses_2": {
-    "iconName": "Eyeglasses2",
-    "categories": [
-      "content"
-    ]
-  },
-  "eyeglasses_2_sound": {
-    "iconName": "Eyeglasses2Sound",
-    "categories": [
-      "content"
     ]
   },
   "eyeglasses_3": {
@@ -13659,6 +13681,13 @@
     "categories": [
       "communication",
       "notification"
+    ]
+  },
+  "mail_gear": {
+    "iconName": "MailGear",
+    "categories": [
+      "communication",
+      "symbols"
     ]
   },
   "mail_lock": {

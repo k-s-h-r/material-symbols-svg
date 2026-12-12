@@ -9,26 +9,26 @@ importers:
   .:
     dependencies:
       '@material-symbols/svg-100':
-        specifier: ^0.49.0
-        version: 0.49.0
+        specifier: ^0.51.0
+        version: 0.51.0
       '@material-symbols/svg-200':
-        specifier: ^0.49.0
-        version: 0.49.0
+        specifier: ^0.51.0
+        version: 0.51.0
       '@material-symbols/svg-300':
-        specifier: ^0.49.0
-        version: 0.49.0
+        specifier: ^0.51.0
+        version: 0.51.0
       '@material-symbols/svg-400':
-        specifier: ^0.49.0
-        version: 0.49.0
+        specifier: ^0.51.0
+        version: 0.51.0
       '@material-symbols/svg-500':
-        specifier: ^0.49.0
-        version: 0.49.0
+        specifier: ^0.51.0
+        version: 0.51.0
       '@material-symbols/svg-600':
-        specifier: ^0.49.0
-        version: 0.49.0
+        specifier: ^0.51.0
+        version: 0.51.0
       '@material-symbols/svg-700':
-        specifier: ^0.49.0
-        version: 0.49.0
+        specifier: ^0.51.0
+        version: 0.51.0
     devDependencies:
       '@types/node':
         specifier: ^20.11.24
@@ -2100,26 +2100,26 @@ packages:
   '@jridgewell/trace-mapping@0.3.31':
     resolution: {integrity: sha512-zzNR+SdQSDJzc8joaeP8QQoCQr8NuYx2dIIytl1QeBEZHJ9uW6hebsrYgbz8hJwUQao3TWCMtmfV8Nu1twOLAw==}
 
-  '@material-symbols/svg-100@0.49.0':
-    resolution: {integrity: sha512-spVHAEuIi4rUnTHJKjxHjj3jD7+IKvqqrfhKmQQ43gc3fwbNf+eaG+mG9LIIoTWWZPw/vFuRPX2jerfa1xEzwQ==}
+  '@material-symbols/svg-100@0.51.0':
+    resolution: {integrity: sha512-1fCcI9l+pdIvpr26NLGkj6MHhKMSjYyTBz8S+ZQssaV6N4z3X9G1H1pZ0wm0062M86NjT3ssdAg9ihQxE05m2g==}
 
-  '@material-symbols/svg-200@0.49.0':
-    resolution: {integrity: sha512-OCRmGI1/yXzNktiAwldM0B3y4ZBjIeWbXxQQIUBiRlGJS89KuFYhyxAl94s+3W7Qc2BGVkiHYDogLnw2ldKcGQ==}
+  '@material-symbols/svg-200@0.51.0':
+    resolution: {integrity: sha512-4HdpBYomuyPYDHLtTj4/adrPv81+GOUTEguE2s63yyVGydxIdoK+lDJkZD1c7gQ4zqRNfIMFHFr0EK6n61H+Ug==}
 
-  '@material-symbols/svg-300@0.49.0':
-    resolution: {integrity: sha512-ye+TRO6shI970mJdeDRoYA6a1sJ2z/nK4ZmMk8bD3nwWz6QtzZBTB1G3A9WgFV+Sr4IfsGEdLrYILl7cUZ9hFQ==}
+  '@material-symbols/svg-300@0.51.0':
+    resolution: {integrity: sha512-PTXjbrdLOgmm6oQlhiMVBrg/pfGaUKDA0HGPEIkrMjD43wulU0YdJVqQKYuvxR/RAZqaUPLXETMHD4orf+2JAg==}
 
-  '@material-symbols/svg-400@0.49.0':
-    resolution: {integrity: sha512-zXwn52xxfAqmmHdhiNmuP3qqHqr/xRp7XchR38Rfujk8kdx2jg4xmv9uLobU2nYHPMnaXew8eU3KadrdZqF2sA==}
+  '@material-symbols/svg-400@0.51.0':
+    resolution: {integrity: sha512-PYDkdBO+hmIkI+2+AKXdQChuF7r+s6YvjfOJG9HaNE8K6e2t6lYb5xjTt+iu8LwJQsc0oOBwKj0n97wgge/Uxg==}
 
-  '@material-symbols/svg-500@0.49.0':
-    resolution: {integrity: sha512-9Tn56tT3pC5GJ2p/7ECHL1PdiBsNTqqoE88jIll2/yh1V0yl8d3Clr59OTIbZaEmNOH3/ZKmN/IdLB6YwRJCXg==}
+  '@material-symbols/svg-500@0.51.0':
+    resolution: {integrity: sha512-a+WGgH1MEDu4g734c2yYy0rv7gZV9cyyfvSuLD3a0pCDe5GwuMM0jR1uqyu8ICw+6JypEVWekkZJtUwLm8KMDA==}
 
-  '@material-symbols/svg-600@0.49.0':
-    resolution: {integrity: sha512-PVZUPJRJjQhQFqux6VaEaDf/DLSZcIMVKOqAyejnUccAszDVSXRkH4KIbkK+YeR2AnR12faRBTmRlBYJY0VpWQ==}
+  '@material-symbols/svg-600@0.51.0':
+    resolution: {integrity: sha512-e8xq+YQjDT7Qy8cT+11UyJRJ8AaWPY76zoHMz5vKr5wZk8U6TZFlVxK6ek29Xc2i6UR/3aTTBUkXeArz31m2+g==}
 
-  '@material-symbols/svg-700@0.49.0':
-    resolution: {integrity: sha512-Oa+P8OL+EJK/X72wkWcc3BmSyQvllCSrbjjMe5bTCFKqM+pD6lA4V+NHyXKITlf0S96/o1k1p29WeyBoGkjpRA==}
+  '@material-symbols/svg-700@0.51.0':
+    resolution: {integrity: sha512-M71KHlVReNhl/zAWKpHXHySppg4jrqFqwETtpMkqBic0qzm0rm9yhSIFQkdZweiU8w/jvVOWxDILHolxbAImxw==}
 
   '@napi-rs/wasm-runtime@1.1.1':
     resolution: {integrity: sha512-p64ah1M1ld8xjWv3qbvFwHiFVWrq1yFvV4f7w+mzaqiR4IlSgkqhcRdHwsGgomwzBH51sRY4NEowLxnaBjcW/A==}
@@ -7867,19 +7867,19 @@ snapshots:
       '@jridgewell/resolve-uri': 3.1.2
       '@jridgewell/sourcemap-codec': 1.6.0
 
-  '@material-symbols/svg-100@0.49.0': {}
+  '@material-symbols/svg-100@0.51.0': {}
 
-  '@material-symbols/svg-200@0.49.0': {}
+  '@material-symbols/svg-200@0.51.0': {}
 
-  '@material-symbols/svg-300@0.49.0': {}
+  '@material-symbols/svg-300@0.51.0': {}
 
-  '@material-symbols/svg-400@0.49.0': {}
+  '@material-symbols/svg-400@0.51.0': {}
 
-  '@material-symbols/svg-500@0.49.0': {}
+  '@material-symbols/svg-500@0.51.0': {}
 
-  '@material-symbols/svg-600@0.49.0': {}
+  '@material-symbols/svg-600@0.51.0': {}
 
-  '@material-symbols/svg-700@0.49.0': {}
+  '@material-symbols/svg-700@0.51.0': {}
 
   '@napi-rs/wasm-runtime@1.1.1':
     dependencies:

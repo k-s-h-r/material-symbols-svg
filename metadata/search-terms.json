@@ -39775,5 +39775,75 @@
     "gesture control",
     "touchscreen icon",
     "action symbol"
+  ],
+  "ai_glasses": [
+    "AI glasses",
+    "smart glasses",
+    "augmented reality glasses",
+    "virtual reality eyewear",
+    "futuristic eyewear",
+    "technology glasses",
+    "digital eyewear",
+    "innovation glasses"
+  ],
+  "ai_glasses_sound": [
+    "AI glasses",
+    "smart glasses",
+    "augmented reality glasses",
+    "audio glasses",
+    "sound glasses",
+    "wearable technology",
+    "vision enhancement",
+    "digital eyewear"
+  ],
+  "beam_high": [
+    "beam",
+    "light beam",
+    "radiate",
+    "symbol",
+    "action icon",
+    "energy",
+    "light",
+    "illumination"
+  ],
+  "beam_low": [
+    "beam",
+    "low beam",
+    "light beam",
+    "symbol",
+    "action icon",
+    "linear beam",
+    "horizontal beam",
+    "lighting symbol"
+  ],
+  "beam_mid": [
+    "beam",
+    "mid beam",
+    "symbol",
+    "action symbol",
+    "light beam",
+    "radiate",
+    "transmit",
+    "energy flow"
+  ],
+  "chess_queen_off": [
+    "chess queen",
+    "chess piece",
+    "queen chess icon",
+    "chess symbol",
+    "board game icon",
+    "strategic game",
+    "royal chess",
+    "chess strategy"
+  ],
+  "mail_gear": [
+    "mail settings",
+    "email gear",
+    "communication tools",
+    "mail configuration",
+    "email settings icon",
+    "postal gear",
+    "message settings",
+    "email management"
   ]
 }
