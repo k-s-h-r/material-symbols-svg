@@ -166,7 +166,7 @@ All icons accept standard SVG props:
 
 > Note: Each icon module currently exports multiple variants (weights `W100`–`W700`, filled variants, and metadata). Importing from `icons/*` narrows the module scope to a single icon, but final bundle size still depends on your bundler and production configuration.
 
-Framework checks showed a large DX difference for Vue consumers. In Vite, `icons/*` deep imports reduced hot reload time from about `2.68s` to about `0.03s` and build time from about `5.98s` to about `0.87s`. In Nuxt 3, the same switch reduced dev startup from about `48s` to about `2.9s` and build time from about `31s` to about `4.1s`.
+See the [development benchmarks](https://github.com/k-s-h-r/material-symbols-svg#development-performance) for Vue on Vite with no icons, ten root imports and ten individual imports.
 
 ```vue
 <script setup lang="ts">

@@ -155,10 +155,10 @@ import { Home } from '@material-symbols-svg/react';
 
 > Note: Each icon module currently exports multiple variants (weights `W100`–`W700`, filled variants, and metadata). Importing from `icons/*` narrows the module scope to a single icon, but final bundle size still depends on your bundler and production configuration.
 
-Framework checks against local Vite apps (React 16-19) showed that `icons/*` deep imports consistently reduced hot reload time from about `0.6-0.9s` to about `0.03s`, and reduced build time by about `1.3-2.0s`. In Next.js 14-16, deep imports also improved dev/build time more consistently than `optimizePackageImports`.
+See the [development benchmarks](https://github.com/k-s-h-r/material-symbols-svg#development-performance) for React on Vite and Next.js with no icons, ten root imports and ten individual imports.
 
 ```tsx
-// ✅ Recommended for faster dev/HMR in most setups
+// ✅ Load only the home module
 import { Home, HomeW400 } from '@material-symbols-svg/react/icons/home';
 
 // ✅ Also fine - Root import and `/w400` resolve to the same outlined W400 entry
@@ -170,9 +170,7 @@ import * as Icons from '@material-symbols-svg/react/w400';
 
 ### Next.js Configuration
 
-If you use this package in Next.js, prefer deep imports first. In our Next.js 14-16 checks, `icons/*` imports improved dev/build time more than `experimental.optimizePackageImports`, while `optimizePackageImports` only produced smaller wins for root imports.
-
-Enable `experimental.optimizePackageImports` if you still want to optimize root-import workflows in Next.js.
+For root imports, `experimental.optimizePackageImports` reduced Fast Refresh times with webpack in our Next.js 16 benchmark. With Turbopack the timing ranges overlapped. Individual `icons/*` imports work without this setting.
 
 Add to `next.config.js` / `next.config.ts` (include only what you use):
 

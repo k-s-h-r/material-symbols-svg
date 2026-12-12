@@ -47,7 +47,7 @@ module.exports = [
     },
   },
   {
-    files: ['scripts/**/*.{ts,js,cjs}', '*.config.*'],
+    files: ['scripts/**/*.{ts,js,cjs}', 'benchmarks/*/*.ts', '*.config.*'],
     languageOptions: {
       sourceType: 'commonjs',
     },

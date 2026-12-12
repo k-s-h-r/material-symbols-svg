@@ -1,0 +1,57 @@
+name: Development performance
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  measure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - target: frameworks
+            build: build
+            command: bench:hmr
+            results: tmp/hmr-*.json
+          - target: turbopack
+            build: build:react
+            command: bench:next-hmr
+            results: tmp/next-hmr-turbopack.json
+          - target: webpack
+            build: build:react
+            command: bench:next-hmr --webpack
+            results: tmp/next-hmr-webpack.json
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "24"
+          cache: pnpm
+          cache-dependency-path: |
+            pnpm-lock.yaml
+            benchmarks/hmr/pnpm-lock.yaml
+
+      - name: Build the full icon catalog
+        env:
+          npm_config_workspace_concurrency: "1"
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm run ${{ matrix.build }}
+
+      - name: Measure development updates
+        run: |
+          pnpm --dir benchmarks/hmr install --ignore-workspace --frozen-lockfile --ignore-scripts
+          pnpm run ${{ matrix.command }}
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hmr-${{ matrix.target }}
+          path: ${{ matrix.results }}
+          if-no-files-found: error

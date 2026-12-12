@@ -47,6 +47,9 @@
     "update:icons:auto": "pnpm run update:upstream-deps && pnpm i --lockfile-only --no-frozen-lockfile && pnpm i --frozen-lockfile && pnpm run update:icons",
     "generate:search-terms": "tsx scripts/generate-search-terms-full.ts",
     "test": "pnpm -r test",
+    "check:dev-imports": "node --import tsx scripts/dev-perf/check.ts",
+    "bench:hmr": "pnpm --dir benchmarks/hmr run bench",
+    "bench:next-hmr": "pnpm --dir benchmarks/hmr run next",
     "lint": "pnpm -r lint",
     "knip": "knip --no-progress",
     "bump:patch": "tsx scripts/bump-version.ts patch",
@@ -76,11 +79,15 @@
   "devDependencies": {
     "@types/node": "^20.11.24",
     "@typescript-eslint/parser": "^8.56.0",
+    "astro": "6.1.1",
     "dotenv": "^17.0.1",
+    "esbuild": "0.28.2",
     "eslint": "^10.0.0",
     "knip": "^5.84.1",
+    "metro": "0.81.5",
     "tsx": "^4.21.0",
     "typescript": "^5.3.3",
-    "typescript-native": "npm:typescript@7.0.2"
+    "typescript-native": "npm:typescript@7.0.2",
+    "vite": "7.3.7"
   }
 }
