@@ -21,6 +21,7 @@ export type IconPathsResult = {
   hasActualFilledFile: boolean;
   name?: string;
   removed?: boolean;
+  removedVersion?: string;
 };
 
 type IconMetadata = {
@@ -117,7 +118,7 @@ export function getIconPaths(iconName: string, style: string): IconPathsResult {
   return { ...paths, previews, hasFilledVariant, hasActualFilledFile, name: iconName };
 }
 
-export function createEmptyIconPaths(iconName: string): IconPathsResult {
+export function createEmptyIconPaths(iconName: string, removedVersion?: string): IconPathsResult {
   const regular = {} as WeightPathMap;
   const filled = {} as WeightPathMap;
   const regularPreviews = {} as WeightPathMap;
@@ -141,6 +142,7 @@ export function createEmptyIconPaths(iconName: string): IconPathsResult {
     hasActualFilledFile: false,
     name: iconName,
     removed: true,
+    removedVersion,
   };
 }
 
@@ -156,12 +158,45 @@ export function arePathsIdentical(paths: IconPathsResult): boolean {
   return true;
 }
 
+function removalNotice(version?: string): string {
+  const release = version ? ` in v${version}` : '';
+  return `Removed from Material Symbols${release}. This icon renders empty. Please use another icon.`;
+}
+
+function generateRemovalWarning(componentName: string, version: string | undefined, createIconPath: string): string {
+  const message = `[material-symbols-svg] ${componentName}: ${removalNotice(version)}`;
+  return `import { warnedRemovedIcons, withRemovalWarning } from '${createIconPath}';
+
+declare const process: { env: { NODE_ENV?: string } };
+
+function warnOnce(): void {
+  if (warnedRemovedIcons.has('${componentName}')) return;
+  warnedRemovedIcons.add('${componentName}');
+  console.warn(${JSON.stringify(message)});
+}
+
+function getIconFactory(): typeof createMaterialIcon {
+  try {
+    if (process.env.NODE_ENV === 'development') {
+      return (name, path) => withRemovalWarning(createMaterialIcon(name, path), warnOnce);
+    }
+  } catch {
+    // Native browser modules may have no process global.
+  }
+  return createMaterialIcon;
+}
+
+const createRemovedIcon = /*#__PURE__*/ getIconFactory();
+
+`;
+}
+
 function generateIconJSDoc(paths: IconPathsResult, preview: string | undefined): string {
   if (!paths.removed) {
     return preview ? ` * @preview ![img](${preview})\n` : '';
   }
 
-  return ` * This icon was removed from upstream Material Symbols and renders empty path data for compatibility.
+  return ` * @deprecated ${removalNotice(paths.removedVersion)}
  * @removed
 `;
 }
@@ -188,8 +223,11 @@ export function generateIconBody(
   style: string,
   paths: IconPathsResult,
   isIdentical: boolean,
+  createIconPath: string,
 ): string {
   const componentName = toPascalCase(iconName);
+  const warning = paths.removed ? generateRemovalWarning(componentName, paths.removedVersion, createIconPath) : '';
+  const factory = paths.removed ? 'createRemovedIcon' : 'createMaterialIcon';
   const metadata = generateIconMetadata(paths.name || componentName.toLowerCase(), style);
   const styleLabel = style.charAt(0).toUpperCase() + style.slice(1);
   const sharedWeights = WEIGHTS.filter(weight => paths.regular[weight] === paths.filled[weight]);
@@ -210,11 +248,11 @@ export function generateIconBody(
       return `/**
  * ${name} (Weight: ${weight}) - ${styleLabel} style${filled ? ' (Filled)' : ''}
 ${generateIconJSDoc(paths, previews[weight])} */
-export const ${name}W${weight} = /*#__PURE__*/ createMaterialIcon('${iconName}', ${path});`;
+export const ${name}W${weight} = /*#__PURE__*/ ${factory}('${iconName}', ${path});`;
     }).join('\n\n');
   }
 
-  return `const metadata = ${JSON.stringify({
+  return `${warning}const metadata = ${JSON.stringify({
     ...metadata,
     hasFilledVariant: paths.hasFilledVariant,
     ...(paths.removed ? { removed: true } : {})

@@ -26,7 +26,7 @@ export function generateIconFileContent(
 import createMaterialIcon from '${createIconPath}';
 import type { MaterialSymbolsComponent } from '${typeExportPath}';
 
-${generateIconBody(iconName, style, paths, isIdentical)}`;
+${generateIconBody(iconName, style, paths, isIdentical, createIconPath)}`;
 }
 
 /**

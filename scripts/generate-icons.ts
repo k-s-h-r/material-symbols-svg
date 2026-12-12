@@ -236,7 +236,9 @@ function processStyle(
     const iconPaths = readIconPaths(iconName, style);
     const hasRegularPaths = Object.keys(iconPaths.regular).length > 0;
     if (!hasRegularPaths && !isRemoved) continue; // Skip if no regular paths found
-    const paths = hasRegularPaths ? iconPaths : createEmptyIconPaths(iconName);
+    const paths = hasRegularPaths
+      ? iconPaths
+      : createEmptyIconPaths(iconName, removedIconIndex[iconName].removedVersion);
 
     const kebabCaseName = iconName.replace(/_/g, '-');
     const isIdentical = arePathsIdentical(paths);
