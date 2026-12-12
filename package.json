@@ -46,7 +46,7 @@
     "update:icons": "pnpm run sync:upstream && pnpm run build:metadata && pnpm run generate:search-terms && pnpm run build:metadata",
     "update:icons:auto": "pnpm run update:upstream-deps && pnpm i --lockfile-only --no-frozen-lockfile && pnpm i --frozen-lockfile && pnpm run update:icons",
     "generate:search-terms": "tsx scripts/generate-search-terms-full.ts",
-    "test": "pnpm -r test",
+    "test": "node --import tsx --test scripts/framework-packages.test.ts && pnpm -r test",
     "check:dev-imports": "node --import tsx scripts/dev-perf/check.ts",
     "bench:hmr": "pnpm --dir benchmarks/hmr run bench",
     "bench:next-hmr": "pnpm --dir benchmarks/hmr run next",

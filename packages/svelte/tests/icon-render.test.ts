@@ -49,6 +49,14 @@ describe('svelte icon rendering', () => {
     expect(body).toContain('style="color: red;"');
   });
 
+  it('preserves caller styles alongside the icon color', () => {
+    const { body } = render(Icon, {
+      props: { pathData: 'M0 0z', color: 'red', style: 'display: block' },
+    });
+    expect(body).toContain('display: block');
+    expect(body).toContain('color: red');
+  });
+
   it('keeps decorative icons hidden by default and exposes labeled icons', () => {
     const decorative = render(Icon, {
       props: {

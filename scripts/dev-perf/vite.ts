@@ -1,6 +1,6 @@
 import { mkdtemp, rm, writeFile } from 'node:fs/promises';
 import { isAbsolute, join, resolve } from 'node:path';
-import { createServer, type InlineConfig, type ViteDevServer } from 'vite';
+import { createServer, type ViteDevServer } from 'vite';
 import type { Framework } from '../frameworks.ts';
 
 export async function measureVite(
@@ -12,23 +12,15 @@ export async function measureVite(
   let server: ViteDevServer | undefined;
   try {
     await writeFile(join(root, 'entry.mjs'), source);
-    let config: InlineConfig = {
+    server = await createServer({
       root,
-      configFile: framework === 'svelte' ? join(packageRoot, 'vitest.config.ts') : false,
+      configFile: framework === 'svelte' || framework === 'astro' ? join(packageRoot, 'vitest.config.ts') : false,
       cacheDir: join(root, '.vite'),
       logLevel: 'error',
       server: { middlewareMode: true, hmr: false, ws: false, watch: null },
       optimizeDeps: { noDiscovery: true, include: [] },
       ssr: { noExternal: [`@material-symbols-svg/${framework}`] },
-    };
-    if (framework === 'astro') {
-      const { getViteConfig } = await import('astro/config');
-      config = await getViteConfig(config, { root, configFile: false, logLevel: 'error', devToolbar: { enabled: false } })({
-        mode: 'development',
-        command: 'serve',
-      });
-    }
-    server = await createServer(config);
+    });
 
     const start = performance.now();
     const imported = await server.ssrLoadModule('/entry.mjs');

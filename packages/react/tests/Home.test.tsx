@@ -34,6 +34,15 @@ describe('Home Icon', () => {
     expect(container.querySelector('svg')).not.toHaveAttribute('aria-hidden');
   });
 
+  it('exposes icons with an accessible role or label reference', () => {
+    const { container, rerender } = render(<Home role="img" />);
+    expect(container.querySelector('svg')).not.toHaveAttribute('aria-hidden');
+    rerender(<Home aria-labelledby="heading" />);
+    expect(container.querySelector('svg')).not.toHaveAttribute('aria-hidden');
+    rerender(<Home aria-label="Home" aria-hidden="true" />);
+    expect(container.querySelector('svg')).toHaveAttribute('aria-hidden', 'true');
+  });
+
   it('renders title props as svg title elements and exposes the icon', () => {
     const { container } = render(<Home title="Home icon" />);
 
@@ -53,6 +62,14 @@ describe('Home Icon', () => {
     expect(svgElement).not.toHaveAttribute('aria-hidden');
     expect(container.querySelector('title')).toHaveTextContent('Home icon');
   });
+
+  it.each([{ children: false }, { children: [] }, { children: [null] }])(
+    'keeps decorative icons hidden for empty children ($children)',
+    ({ children }) => {
+      const { container } = render(<Home>{children}</Home>);
+      expect(container.querySelector('svg')).toHaveAttribute('aria-hidden', 'true');
+    },
+  );
 
   it('preserves color when style is also provided', () => {
     const { container } = render(<Home color="red" style={{ display: 'block' }} />);
