@@ -2343,6 +2343,42 @@
       "agricultural symbol"
     ]
   },
+  "ai_glasses": {
+    "name": "ai_glasses",
+    "iconName": "AiGlasses",
+    "categories": [
+      "device",
+      "symbols"
+    ],
+    "searchTerms": [
+      "AI glasses",
+      "smart glasses",
+      "augmented reality glasses",
+      "virtual reality eyewear",
+      "futuristic eyewear",
+      "technology glasses",
+      "digital eyewear",
+      "innovation glasses"
+    ]
+  },
+  "ai_glasses_sound": {
+    "name": "ai_glasses_sound",
+    "iconName": "AiGlassesSound",
+    "categories": [
+      "device",
+      "symbols"
+    ],
+    "searchTerms": [
+      "AI glasses",
+      "smart glasses",
+      "augmented reality glasses",
+      "audio glasses",
+      "sound glasses",
+      "wearable technology",
+      "vision enhancement",
+      "digital eyewear"
+    ]
+  },
   "air": {
     "name": "air",
     "iconName": "Air",
@@ -6460,24 +6496,6 @@
       "back arrow"
     ]
   },
-  "backup": {
-    "name": "backup",
-    "iconName": "Backup",
-    "categories": [
-      "action",
-      "symbols"
-    ],
-    "searchTerms": [
-      "backup",
-      "data backup",
-      "restore",
-      "save",
-      "cloud storage",
-      "file transfer",
-      "data protection",
-      "synchronize"
-    ]
-  },
   "backup_table": {
     "name": "backup_table",
     "iconName": "BackupTable",
@@ -7969,6 +7987,60 @@
       "outdoor",
       "travel",
       "resort"
+    ]
+  },
+  "beam_high": {
+    "name": "beam_high",
+    "iconName": "BeamHigh",
+    "categories": [
+      "action",
+      "symbols"
+    ],
+    "searchTerms": [
+      "beam",
+      "light beam",
+      "radiate",
+      "symbol",
+      "action icon",
+      "energy",
+      "light",
+      "illumination"
+    ]
+  },
+  "beam_low": {
+    "name": "beam_low",
+    "iconName": "BeamLow",
+    "categories": [
+      "action",
+      "symbols"
+    ],
+    "searchTerms": [
+      "beam",
+      "low beam",
+      "light beam",
+      "symbol",
+      "action icon",
+      "linear beam",
+      "horizontal beam",
+      "lighting symbol"
+    ]
+  },
+  "beam_mid": {
+    "name": "beam_mid",
+    "iconName": "BeamMid",
+    "categories": [
+      "action",
+      "symbols"
+    ],
+    "searchTerms": [
+      "beam",
+      "mid beam",
+      "symbol",
+      "action symbol",
+      "light beam",
+      "radiate",
+      "transmit",
+      "energy flow"
     ]
   },
   "bed": {
@@ -12906,6 +12978,23 @@
       "strategy game",
       "board game",
       "chess symbol"
+    ]
+  },
+  "chess_queen_off": {
+    "name": "chess_queen_off",
+    "iconName": "ChessQueenOff",
+    "categories": [
+      "symbols"
+    ],
+    "searchTerms": [
+      "chess queen",
+      "chess piece",
+      "queen chess icon",
+      "chess symbol",
+      "board game icon",
+      "strategic game",
+      "royal chess",
+      "chess strategy"
     ]
   },
   "chess_rook": {
@@ -22309,40 +22398,6 @@
       "see",
       "read",
       "eye protection"
-    ]
-  },
-  "eyeglasses_2": {
-    "name": "eyeglasses_2",
-    "iconName": "Eyeglasses2",
-    "categories": [
-      "content"
-    ],
-    "searchTerms": [
-      "eyeglasses",
-      "spectacles",
-      "glasses",
-      "vision",
-      "optical",
-      "see",
-      "eyewear",
-      "reading glasses"
-    ]
-  },
-  "eyeglasses_2_sound": {
-    "name": "eyeglasses_2_sound",
-    "iconName": "Eyeglasses2Sound",
-    "categories": [
-      "content"
-    ],
-    "searchTerms": [
-      "eyeglasses",
-      "spectacles",
-      "glasses",
-      "vision",
-      "sight",
-      "audio",
-      "sound",
-      "hearing aid"
     ]
   },
   "eyeglasses_3": {
@@ -36656,6 +36711,24 @@
       "communication alert",
       "notification icon",
       "mail icon"
+    ]
+  },
+  "mail_gear": {
+    "name": "mail_gear",
+    "iconName": "MailGear",
+    "categories": [
+      "communication",
+      "symbols"
+    ],
+    "searchTerms": [
+      "mail settings",
+      "email gear",
+      "communication tools",
+      "mail configuration",
+      "email settings icon",
+      "postal gear",
+      "message settings",
+      "email management"
     ]
   },
   "mail_lock": {

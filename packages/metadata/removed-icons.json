@@ -135,5 +135,30 @@
       "symbols"
     ],
     "removedVersion": "0.49.0"
+  },
+  "backup": {
+    "name": "backup",
+    "iconName": "Backup",
+    "categories": [
+      "action",
+      "symbols"
+    ],
+    "removedVersion": "0.51.0"
+  },
+  "eyeglasses_2": {
+    "name": "eyeglasses_2",
+    "iconName": "Eyeglasses2",
+    "categories": [
+      "content"
+    ],
+    "removedVersion": "0.51.0"
+  },
+  "eyeglasses_2_sound": {
+    "name": "eyeglasses_2_sound",
+    "iconName": "Eyeglasses2Sound",
+    "categories": [
+      "content"
+    ],
+    "removedVersion": "0.51.0"
   }
 }

@@ -7,6 +7,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.19.0] - 2026-12-12
+
+<!-- weekly-icon-update:start -->
+### Changed
+- Sync upstream Material Symbols from `0.49.0` to `0.51.0`.
+
+### Added
+- Icons: `ai_glasses`, `ai_glasses_sound`, `beam_high`, `beam_low`, `beam_mid`, `chess_queen_off`, `mail_gear`
+
+### Removed
+- Icons: `backup`, `eyeglasses_2`, `eyeglasses_2_sound`
+
+<!-- weekly-icon-update:end -->
+
 ## [0.18.0] - 2026-11-16
 
 <!-- weekly-icon-update:start -->
@@ -382,7 +396,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Internal
 - Add automatic version management system
 
-[Unreleased]: https://github.com/k-s-h-r/material-symbols-svg/compare/v0.18.0...HEAD
+[Unreleased]: https://github.com/k-s-h-r/material-symbols-svg/compare/v0.19.0...HEAD
+[0.19.0]: https://github.com/k-s-h-r/material-symbols-svg/compare/v0.18.0...v0.19.0
 [0.18.0]: https://github.com/k-s-h-r/material-symbols-svg/compare/v0.17.0...v0.18.0
 [0.17.0]: https://github.com/k-s-h-r/material-symbols-svg/compare/v0.16.0...v0.17.0
 [0.16.0]: https://github.com/k-s-h-r/material-symbols-svg/compare/v0.15.0...v0.16.0
