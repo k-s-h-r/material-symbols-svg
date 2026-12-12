@@ -32,6 +32,8 @@ export function Navigation() {
 
 The default style is Outlined and the default weight is 400. Choose a style with `/outlined`, `/rounded` or `/sharp`. Append a weight from `/w100` through `/w700` in steps of 100. Individual modules such as `/icons/home` export `Home`, `HomeFill` and their weighted variants such as `HomeW300` and `HomeFillW700`.
 
+See the [development benchmarks](https://github.com/k-s-h-r/material-symbols-svg#development-performance) for Solid on Vite with no icons, ten root imports and ten individual imports.
+
 ## SVG props
 
 - `size` sets width and height. It accepts a number or a CSS length and defaults to 24.

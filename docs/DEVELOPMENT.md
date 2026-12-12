@@ -39,6 +39,92 @@ pnpm test
 pnpm run knip
 ```
 
+<a id="dev-imports"></a>
+
+## 開発時のアイコン読み込みを確認する
+
+Node.js 24 で次のコマンドを実行します。配布時と同じ全件ビルドを使います。
+
+```bash
+pnpm run build
+pnpm run check:dev-imports
+```
+
+各パッケージで、アイコンを1個と10個使う場合を比較します。`root` はパッケージ直下からの名前付き import、`deep` は `icons/home` などからの個別 import です。ケースごとに新しい Node.js プロセスで開発サーバーを起動します。
+
+- `Used` は指定したアイコン数、`Loaded` は処理したアイコンのファイル数、`Unused` はそのうち指定していないファイル数です。
+- どちらの方式でも指定したファイルが欠けると失敗します。`deep` では未使用ファイルを読み込んだ場合も失敗します。`root` は比較用なので未使用ファイルの数を表示します。
+- `Time (ms)` はサーバー初期化後の初回読み込み時間です。各ケース1回の参考値で、合否には使いません。
+
+React、Vue、Solid、Svelte、Astro は Vite の開発用 SSR で対象パッケージを `ssr.noExternal` に指定し、変換とモジュールの評価を計測します。
+
+React Native は Metro の iOS 開発設定で依存関係の解決と変換を計測します。アイコンの処理に絞るため、`react` と `react-native-svg` は空のモジュールに置き換えます。計測後に esbuild で名前付き import が解決できることも確認します。
+
+計測範囲が異なるため、同じパッケージ内で比較してください。このチェックはブラウザーや端末での描画、HMR を計測しません。保存から更新までの時間は次の手順で測ります。
+
+プルリクエストの CI では `pnpm run build:dev` と `pnpm run check:dev-imports --smoke` を実行します。10個のうち1個と5個を使い、意図しない読み込みを検出します。GitHub Actions で CI を手動実行すると全件版を確認できます。
+
+<a id="hmr"></a>
+
+## 全パッケージで保存後の更新時間を測る
+
+Node.js 24 と Google Chrome を使います。ベンチマーク用の依存を通常のワークスペースから分けているため、リポジトリのルートで次の手順を実行します。
+
+```bash
+pnpm run build
+pnpm --dir benchmarks/hmr install --ignore-workspace --frozen-lockfile --ignore-scripts
+pnpm run bench:hmr
+```
+
+特定のパッケージだけを測る場合は `pnpm run bench:hmr react vue` のように指定できます。対象は `astro`、`react`、`react-native`、`solid`、`svelte`、`vue` です。Next.js は[専用のコマンド](#next-hmr)で計測します。
+
+各条件で新しいアプリと開発サーバーを使い、順番を入れ替えて5回ずつ試します。`none` はアイコンなし、`root` はパッケージ直下から10個、`deep` は同じ10個を個別に読み込みます。いずれもサーバーの起動時間は含みません。
+
+| 項目 | 操作 |
+| --- | --- |
+| `initial` | 開発サーバーへ初めてアクセスする |
+| `first` | アイコンを使うファイルの文言を初めて変更する |
+| `text` | 同じ文言をもう一度変更する |
+| `icon` | 10個目の ArrowForward を別のアイコンに差し替える。試行ごとに Add、Edit、Mail、Delete、Download を使う |
+
+React、Solid、Svelte、Vue は Vite 8 と各フレームワークのプラグインを使います。Astro は `astro dev` 相当の API で `.astro` ページを配信します。配布パッケージ内の `icon.astro` を変換するため、`vite.ssr.noExternal` に `@material-symbols-svg/astro` を指定します。
+
+Svelte では `deep-excluded` も測ります。個別 import は `deep` と同じで、Vite の `optimizeDeps.exclude` に `@material-symbols-svg/svelte` を指定します。[設定例](../packages/svelte/README.md#tree-shaking-best-practices)も参照してください。
+
+ブラウザーではページ遷移開始またはファイル書き込み開始から、文言と全アイコンの SVG のクラス名とパスを Chrome の DOM で確認するまでを測ります。フレームごとに確認するので、数ミリ秒の差は区別できません。`performance.timeOrigin` が変わった編集は `reloads` に記録します。再読み込みがあればその時間も含みます。例外が発生した試行は `errors` に操作名と内容を記録します。ページの再読み込みや例外から復帰した時間を、通常の HMR の所要時間と混同しないでください。
+
+React Native では Metro の iOS 開発用バンドルを HTTP で受け取るまでを `initial` とします。編集時は書き込み開始から、変更した内容を含む差分が WebSocket に届くまでを測ります。`deep` の差し替えでは新しいモジュールの追加も確認します。`react` と `react-native-svg` は空のモジュールに置き換えます。端末への転送、JavaScript の実行、画面の描画は含みません。
+
+結果はミリ秒単位の中央値と最小・最大値で表示し、各試行を `tmp/hmr-<パッケージ名>.json` に保存します。GitHub Actions で「Development performance」を手動実行すると、全パッケージと Next.js の比較表が Summary に、JSON がアーティファクトに出力されます。ローカルの参考値は [README](../README.md#development-performance) にあります。
+
+<a id="next-hmr"></a>
+
+## Next.js で保存から画面更新までの時間を測る
+
+Node.js 24 と Google Chrome を使います。ベンチマーク専用の依存は通常のワークスペースから分けています。リポジトリのルートで実行してください。
+
+```bash
+pnpm run build:react
+pnpm --dir benchmarks/hmr install --ignore-workspace --frozen-lockfile --ignore-scripts
+pnpm run bench:next-hmr
+pnpm run bench:next-hmr --webpack
+```
+
+最初の計測は Turbopack、次は webpack を使います。App Router のクライアントコンポーネントを編集し、ヘッドレス Chrome で更新を確認します。毎回、新しいアプリと開発サーバーを使い、順番を変えて各条件を5回ずつ試します。
+
+| 条件 | アイコン | `experimental.optimizePackageImports` |
+| --- | --- | --- |
+| `none` | なし | 指定なし |
+| `root` | ルートから10個 | 指定なし |
+| `optimized` | ルートから10個 | `['@material-symbols-svg/react']` |
+| `deep` | 個別パスから10個 | 指定なし |
+
+`initial` はページへのアクセス開始から React の初期化と SVG の確認までの時間です。`first` と `text` は1回目と2回目の文言編集、`icon` は10個目のアイコンの import と JSX を差し替える編集です。
+
+編集はファイルの書き込み開始から、変更した文言と全アイコンの SVG を DOM で確認するまでを測ります。描画フレームごとに確認するため、数ミリ秒の差は区別できません。ページの再読み込みやボタンの状態消失はエラーになります。`jsBytes` は初期化時点で `initiatorType` が `script` のリソースの展開後サイズです。`link` による先読みは含みません。
+
+結果は中央値と最小・最大値で表示します。各試行は `tmp/next-hmr-turbopack.json` と `tmp/next-hmr-webpack.json` に保存します。GitHub Actions の「Development performance」では、バンドラーごとに結果を保存します。
+
 ## 生成物の扱い
 
 このリポジトリでは、アイコン本体のソースはビルド時に生成します。普段手で編集するのは、主にテンプレート・スクリプト・共通型です。

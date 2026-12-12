@@ -167,11 +167,23 @@ All icons accept standard SVG props:
 
 > Note: Each icon module currently exports multiple variants (weights `W100` to `W700`, filled variants, and metadata). Importing from `icons/*` narrows the module scope to a single icon, but final bundle size still depends on your bundler and production configuration.
 
-Framework checks against a local Svelte 5 + Vite app showed that `icons/*` deep imports reduced hot reload time from about `0.89s` to about `0.09s`, and reduced build time from about `5.74s` to about `0.80s`.
+In Svelte 5.55.7 with Vite 8.4.2, changing an individual import to a new icon triggered a browser error and a full reload. To keep hot updates working with `icons/*`, exclude the package from dependency pre-bundling in `vite.config.ts`.
+
+```ts
+import { svelte } from '@sveltejs/vite-plugin-svelte';
+import { defineConfig } from 'vite';
+
+export default defineConfig({
+  plugins: [svelte()],
+  optimizeDeps: { exclude: ['@material-symbols-svg/svelte'] },
+});
+```
+
+See the [development benchmarks](https://github.com/k-s-h-r/material-symbols-svg#development-performance) for Svelte on Vite with no icons, ten root imports and ten individual imports.
 
 ```svelte
 <script lang="ts">
-  // ✅ Recommended for faster dev/HMR in Vite
+  // ✅ Load only the home module
   import { Home, HomeW400 } from '@material-symbols-svg/svelte/icons/home';
 
   // ✅ Also fine - Root import and `/w400` resolve to the same outlined W400 entry

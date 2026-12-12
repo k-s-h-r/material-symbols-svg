@@ -167,7 +167,7 @@ import * as Icons from '@material-symbols-svg/react-native/w400';
 
 ### Metro and Bundler Notes
 
-React Native bundlers do not have a universal package import optimization flag like Next.js. Prefer explicit subpath imports such as `/w400` and `/icons/home`, then verify the production bundle output in your app.
+Use `/icons/home` to limit the modules Metro processes during development. A weight entry such as `/w400` still exports the full catalog. See the [development benchmarks](https://github.com/k-s-h-r/material-symbols-svg#development-performance) for React Native on Metro with no icons, ten root imports and ten individual imports.
 
 ## License
 

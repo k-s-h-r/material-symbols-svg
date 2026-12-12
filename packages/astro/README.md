@@ -167,7 +167,17 @@ import { Home, Settings } from '@material-symbols-svg/astro';
 
 > Note: Each icon module currently exports multiple variants (weights `W100` to `W700`, filled variants, and metadata). Importing from `icons/*` narrows the module scope to a single icon, but final bundle size still depends on your bundler and production configuration.
 
-Framework checks showed a clear Astro version split. In Astro 5, root import dev startup timed out in our sample app, while `icons/*` deep imports passed with about `1.22s` dev startup, `0.27s` hot reload, and `1.31s` build time. In Astro 6, both modes passed, but deep imports were still faster: about `1.68s` dev startup and `1.29s` build time, versus about `10.14s` dev startup and `2.85s` build time for root imports.
+If Astro reports an unknown `.astro` file extension for `dist/icon.astro`, add the package to `vite.ssr.noExternal` in `astro.config.mjs`. This lets Vite compile the component.
+
+```js
+import { defineConfig } from 'astro/config';
+
+export default defineConfig({
+  vite: { ssr: { noExternal: ['@material-symbols-svg/astro'] } },
+});
+```
+
+See the [development benchmarks](https://github.com/k-s-h-r/material-symbols-svg#development-performance) for Astro with no icons, ten root imports and ten individual imports.
 
 ```astro
 ---
