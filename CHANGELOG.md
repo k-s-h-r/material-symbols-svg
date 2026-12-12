@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.19.4] - 2026-12-13
+
+### Updated package READMEs
+
+**Documentation only.** The icon catalog, public API, and runtime behavior are unchanged. If you use v0.19.3, you can follow the updated examples without upgrading.
+
+- The six component READMEs now include framework-specific quick starts, import and prop tables, a VS Code hover preview, and guidance on tree shaking and hot reload.
+- The corrected import examples show when to use `HomeFill` from `/w500` and when to use `HomeFillW500` from `/icons/home`.
+- The metadata examples show how to load `@material-symbols-svg/metadata/paths/home` and read paths such as `home.rounded.fill.w700`.
+
+[Pull request #88](https://github.com/k-s-h-r/material-symbols-svg/pull/88) · [Full changelog](https://github.com/k-s-h-r/material-symbols-svg/compare/v0.19.3...v0.19.4)
+
 ## [0.19.3] - 2026-12-13
 
 ### Warnings for removed icons
@@ -422,7 +434,8 @@ The default weight remains 400. No migration or configuration changes are requir
 ### Internal
 - Add automatic version management system
 
-[Unreleased]: https://github.com/k-s-h-r/material-symbols-svg/compare/v0.19.3...HEAD
+[Unreleased]: https://github.com/k-s-h-r/material-symbols-svg/compare/v0.19.4...HEAD
+[0.19.4]: https://github.com/k-s-h-r/material-symbols-svg/compare/v0.19.3...v0.19.4
 [0.19.3]: https://github.com/k-s-h-r/material-symbols-svg/compare/v0.19.2...v0.19.3
 [0.19.2]: https://github.com/k-s-h-r/material-symbols-svg/compare/v0.19.0...v0.19.2
 [0.19.0]: https://github.com/k-s-h-r/material-symbols-svg/compare/v0.18.0...v0.19.0
