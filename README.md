@@ -4,14 +4,13 @@ Material Symbols as framework components. This monorepo provides Google's Materi
 
 🌐 **[Documentation](https://material-symbols-svg.com/)**
 
-## Features
+<!-- generated:catalog -->
+**3,949 icons** · Outlined, Rounded, and Sharp · 7 weights · Regular and filled shapes · TypeScript
+<!-- /generated:catalog -->
 
-- 🎨 **3,836+ Icons** - Complete Material Symbols collection
-- ⚖️ **7 Weight Variants** - From 100 (thin) to 700 (bold)
-- 🎭 **3 Style Variants** - Outlined, Rounded, and Sharp
-- 🌳 **Optimized Imports** - Import only what you use
-- 📦 **TypeScript Support** - Full type safety out of the box
-- ⚡ **Optimized Performance** - SVG-based, bundler-friendly output
+Hover over a component name in VS Code to preview the icon directly from its TypeScript declaration.
+
+<img src="./docs/images/vscode-icon-preview.png" width="562" alt="VS Code preview of HomeFillW700" />
 
 ## Packages
 
@@ -23,6 +22,8 @@ Material Symbols as framework components. This monorepo provides Google's Materi
 | `@material-symbols-svg/svelte` | Material Symbols as Svelte components | [npm](https://www.npmjs.com/package/@material-symbols-svg/svelte) · [README](./packages/svelte/README.md) |
 | `@material-symbols-svg/astro` | Material Symbols as Astro components | [npm](https://www.npmjs.com/package/@material-symbols-svg/astro) · [README](./packages/astro/README.md) |
 | `@material-symbols-svg/react-native` | Material Symbols as React Native components | [npm](https://www.npmjs.com/package/@material-symbols-svg/react-native) · [README](./packages/react-native/README.md) |
+
+For search terms and raw SVG paths, see the [metadata package](./packages/metadata/README.md).
 
 See each package README for usage, or [compare initial load and hot update times](#development-performance) across frameworks.
 
@@ -129,45 +130,13 @@ export function Example() {
 }
 ```
 
-### Accessibility
-
-- Decorative icons stay `aria-hidden` by default.
-- Use `aria-label`, `aria-labelledby`, or an SVG `<title>` when the icon itself conveys meaning.
-- If the icon is inside a button or link, put the accessible name on the interactive wrapper.
-
-```tsx
-import { Home, Settings } from '@material-symbols-svg/react';
-
-<Home aria-label="Home" />
-
-<Home>
-  <title>Home</title>
-</Home>
-
-<button type="button" aria-label="Open settings">
-  <Settings />
-</button>
-```
-
-### Removed icons
-
-When Material Symbols removes an icon, its exports remain available for compatibility and render an empty SVG. Editors that support `@deprecated` show the removal version. Choose a replacement from the current catalog.
-
-With `NODE_ENV=development`, the first render logs a warning once per icon name in each loaded package, across styles, weights, and fills. Importing an icon alone does not trigger a warning. Production builds stay silent.
-
 ## Bundle Size Optimization
 
-> Note: Each icon module currently contains multiple variants (weights `W100` to `W700`, filled variants, and metadata). Importing from `icons/*` narrows the module scope to a single icon, but final bundle size still depends on your bundler and production settings.
+Use named imports. A production bundler with tree shaking can drop unused weights and fills even when they share a module. Our [esbuild regression test](./scripts/tree-shaking.test.ts) checks that selecting two variants keeps only their two SVG paths.
 
 ```tsx
-// Good: imports only the icons you use from a weight entry point
-import { Home, Settings } from '@material-symbols-svg/react/w400';
-
-// Better: often produces smaller bundles
-import { HomeW400 } from '@material-symbols-svg/react/icons/home';
-
-// Avoid: imports the full entry point namespace
-import * as Icons from '@material-symbols-svg/react/w400';
+import { Home } from '@material-symbols-svg/react/icons/home';
+import { SearchFillW700 } from '@material-symbols-svg/react/icons/search';
 ```
 
 ### Development performance
@@ -203,7 +172,7 @@ On the web, initial time starts at navigation and edit time starts at the file w
 
 Individual imports sped up the first load. In React, Vue and Solid, swapping in a previously unused icon took longer with individual imports than with root imports.
 
-**Svelte** threw a browser error and reloaded the page in all five individual-import swaps (350 ms median). With [`optimizeDeps.exclude` for the package](./packages/svelte/README.md#tree-shaking-best-practices), all five swaps completed without errors or reloads (43 ms median).
+**Svelte** threw a browser error and reloaded the page in all five individual-import swaps (350 ms median). With [`optimizeDeps.exclude` for the package](./packages/svelte/README.md#vite-configuration), all five swaps completed without errors or reloads (43 ms median).
 
 #### Astro page reloads and React Native bundle updates
 
@@ -216,7 +185,7 @@ Individual imports sped up the first load. In React, Vue and Solid, swapping in 
 | Metro 0.81.5 | Root | 9,184 | 83 | 91 | 96 |
 | Metro 0.81.5 | Individual | 507 | 95 | 93 | 111 |
 
-- **Astro** reloaded the page for all 40 edits. These are full reload times. The [Astro configuration](./packages/astro/README.md#tree-shaking-best-practices) sets `vite.ssr.noExternal` to compile the package's `.astro` component.
+- **Astro** reloaded the page for all 40 edits. These are full reload times. The [Astro configuration](./packages/astro/README.md#astro-configuration) sets `vite.ssr.noExternal` to compile the package's `.astro` component.
 - **React Native** measures the initial iOS dev bundle and then the time from each save to receiving the Metro update over WebSocket. `react` and `react-native-svg` are stubbed. Device execution and rendering are outside this measurement.
 
 #### Next.js 16.5.1 Fast Refresh

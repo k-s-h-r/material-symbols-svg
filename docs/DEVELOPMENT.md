@@ -39,6 +39,21 @@ pnpm test
 pnpm run knip
 ```
 
+## README を更新する
+
+各パッケージの導入手順や設定例は、該当する README を直接編集します。`<!-- generated:... -->` で囲まれた部分は自動生成されます。共通の import 例や Props の説明は [readme-guide.md](../scripts/templates/readme-guide.md)、パッケージごとの差分やリンクは [generate-readmes.ts](../scripts/generate-readmes.ts) で変更します。
+
+Node.js 24 で以下を実行します。すでに `pnpm run build` を実行している場合は、最初の2行を省略できます。
+
+```bash
+pnpm run build:dev
+pnpm run build:metadata
+pnpm run generate:readmes
+pnpm run check:readmes
+```
+
+`update:icons` はアイコン数を `packages/metadata/icon-index.json` から集計して README に反映します。CI では生成結果に差分がないか、表とコード例の import がビルド済みパッケージで解決できるかを確認し、metadata の JavaScript 例も実行します。
+
 <a id="dev-imports"></a>
 
 ## 開発時のアイコン読み込みを確認する
@@ -89,7 +104,7 @@ pnpm run bench:hmr
 
 React、Solid、Svelte、Vue は Vite 8 と各フレームワークのプラグインを使います。Astro は `astro dev` 相当の API で `.astro` ページを配信します。配布パッケージ内の `icon.astro` を変換するため、`vite.ssr.noExternal` に `@material-symbols-svg/astro` を指定します。
 
-Svelte では `deep-excluded` も測ります。個別 import は `deep` と同じで、Vite の `optimizeDeps.exclude` に `@material-symbols-svg/svelte` を指定します。[設定例](../packages/svelte/README.md#tree-shaking-best-practices)も参照してください。
+Svelte では `deep-excluded` も測ります。個別 import は `deep` と同じで、Vite の `optimizeDeps.exclude` に `@material-symbols-svg/svelte` を指定します。[設定例](../packages/svelte/README.md#vite-configuration)も参照してください。
 
 ブラウザーではページ遷移開始またはファイル書き込み開始から、文言と全アイコンの SVG のクラス名とパスを Chrome の DOM で確認するまでを測ります。フレームごとに確認するので、数ミリ秒の差は区別できません。`performance.timeOrigin` が変わった編集は `reloads` に記録します。再読み込みがあればその時間も含みます。例外が発生した試行は `errors` に操作名と内容を記録します。ページの再読み込みや例外から復帰した時間を、通常の HMR の所要時間と混同しないでください。
 

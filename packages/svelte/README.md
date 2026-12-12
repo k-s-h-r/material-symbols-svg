@@ -1,23 +1,16 @@
-# Material Symbols SVG / Svelte
+# Material Symbols SVG for Svelte
 
-Material Symbols as Svelte components. This package provides Google's Material Symbols in **Outlined (default), Rounded, and Sharp** styles as optimized Svelte components, using **SVG paths instead of web fonts** for better performance, comprehensive weight support and tree-shaking-friendly output.
+Use Google Material Symbols as typed inline SVG components in Svelte 5. Import icons directly in a `.svelte` file.
 
-🌐 **[Documentation](https://material-symbols-svg.com/)**
+<!-- generated:overview -->
+**3,949 icons** · 3 styles · 7 weights · Regular and filled shapes · TypeScript
 
-## Features
-
-- 🎨 **3,836+ Icons** - Complete Material Symbols collection
-- 🎭 **3 Style Variants** - Outlined, Rounded, Sharp
-- ⚖️ **7 Weight Variants** - From 100 (thin) to 700 (bold)
-- 🌳 **Tree-shaking Friendly** - Bundler-dependent optimization
-- 📦 **TypeScript Support** - Full type safety out of the box
-- ⚡ **Optimized Performance** - Designed for ESM tree-shaking
-- 🔄 **Hot Reload Friendly** - Fast development experience
-- 🎭 **Fill Variants** - Both outlined and filled versions available
+[Browse icons](https://material-symbols-svg.com/) · [Import guide](#import-guide) · [Props](#component-props) · [IDE preview](#ide-preview) · [Performance](#performance)
+<!-- /generated:overview -->
 
 ## Installation
 
-```bash
+```sh
 npm install @material-symbols-svg/svelte
 # or
 pnpm add @material-symbols-svg/svelte
@@ -25,149 +18,85 @@ pnpm add @material-symbols-svg/svelte
 yarn add @material-symbols-svg/svelte
 ```
 
-## Quick Start
+## Quick start
 
 ```svelte
 <script lang="ts">
-  import { Home, Settings, Search } from '@material-symbols-svg/svelte';
+  import { Home, Search } from '@material-symbols-svg/svelte';
+  import { FavoriteFill } from '@material-symbols-svg/svelte/rounded/w700';
 </script>
 
-<div>
-  <Home />
-  <Settings />
-  <Search />
-</div>
+<nav>
+  <a href="/"><Home /> Home</a>
+  <a href="/search"><Search size={20} /> Search</a>
+  <a href="/favorites"><FavoriteFill color="crimson" /> Favorites</a>
+</nav>
 ```
 
-## Usage
+<!-- generated:guide -->
+## Import guide
 
-### Basic Import (Default Weight 400)
+Start with the package root for Outlined icons at weight 400. Add `/rounded` or `/sharp` to change the style. You can also spell out the default with `/outlined`.
 
-```svelte
-<script lang="ts">
-  import { Home, Settings, Menu } from '@material-symbols-svg/svelte';
-</script>
+Choose weights from **100 to 700** in steps of 100. There are two ways to select a weight.
+
+- **One weight for several icons** — put the weight in the import path, as in `/w500`. The component name stays `HomeFill`.
+- **Several weights of one icon** — import from `/icons/home` and put the weight in the name, as in `HomeFillW500`.
+
+| Import | Style | Weight |
+| --- | --- | ---: |
+| `import { Home } from '@material-symbols-svg/svelte'` | Outlined | 400 |
+| `import { HomeFill } from '@material-symbols-svg/svelte/w500'` | Outlined | 500 |
+| `import { Home } from '@material-symbols-svg/svelte/rounded'` | Rounded | 400 |
+| `import { HomeFill } from '@material-symbols-svg/svelte/sharp/w700'` | Sharp | 700 |
+| `import { HomeW200 } from '@material-symbols-svg/svelte/icons/home'` | Outlined | 200 |
+| `import { HomeFillW500 } from '@material-symbols-svg/svelte/rounded/icons/home'` | Rounded | 500 |
+
+Individual modules use kebab-case filenames. For example, `arrow_forward` becomes `ArrowForward` in code and `arrow-forward` in the path.
+
+```ts
+import { ArrowForward } from '@material-symbols-svg/svelte/icons/arrow-forward';
+import { Home, HomeFillW700 } from '@material-symbols-svg/svelte/icons/home';
 ```
 
-### Weight-Specific Imports
+Here `Home` is an alias for `HomeW400`. The same rule applies to `HomeFill` and `HomeFillW400`.
 
-```svelte
-<script lang="ts">
-  // Thin (100)
-  import { Home, Settings } from '@material-symbols-svg/svelte/w100';
+## Component props
 
-  // Light (200)
-  import { Home, Settings } from '@material-symbols-svg/svelte/w200';
+| Prop | Type | Default | What it controls |
+| --- | --- | --- | --- |
+| `size` | `number` or `string` | `24` | Sets both width and height. |
+| `color` | `string` | Inherited | Sets the color used by `currentColor`. |
+| `fill` | `string` | `currentColor` on the path | Overrides the SVG paint. |
+| `class` | `string` | — | Adds CSS classes to the SVG. |
+| `title` | `string` | — | Adds an SVG `<title>` element. |
 
-  // Regular (300)
-  import { Home, Settings } from '@material-symbols-svg/svelte/w300';
+**Shape and color are separate.** Use `HomeFill` for the filled shape. Use `color` to tint either shape. Setting `fill="none"` can make the path invisible.
 
-  // Medium (400) - Default
-  import { Home, Settings } from '@material-symbols-svg/svelte/w400';
+Pass standard SVG attributes directly. The package exports `IconProps` and `MaterialSymbolsComponent` for TypeScript.
 
-  // Semi-bold (500)
-  import { Home, Settings } from '@material-symbols-svg/svelte/w500';
+## IDE preview
 
-  // Bold (600)
-  import { Home, Settings } from '@material-symbols-svg/svelte/w600';
+Hover over `HomeFillW700` in a TypeScript file in VS Code to see the actual icon at weight 700. The SVG preview is embedded in the type declarations and works offline.
 
-  // Extra-bold (700)
-  import { Home, Settings } from '@material-symbols-svg/svelte/w700';
-</script>
-```
+<img src="https://raw.githubusercontent.com/k-s-h-r/material-symbols-svg/main/docs/images/vscode-icon-preview.png" width="562" alt="VS Code hover showing the filled Home icon at weight 700 in the Outlined style" />
 
-### Individual Icon Imports (Most Tree-shaking-friendly)
+## Performance
 
-```svelte
-<script lang="ts">
-  import { Home, HomeW400 } from '@material-symbols-svg/svelte/icons/home';
-  import { SettingsW500 } from '@material-symbols-svg/svelte/icons/settings';
-</script>
-```
+### Tree-shaking best practices
 
-### Filled Variants
+Use named imports. In a production build, a bundler that supports tree shaking can drop unused icons, weights, and fills. In an [esbuild test](https://github.com/k-s-h-r/material-symbols-svg/blob/main/scripts/tree-shaking.test.ts), importing `Home` and `SearchFillW700` retained just those two SVG paths.
 
-```svelte
-<script lang="ts">
-  import { HomeFill, SettingsFill } from '@material-symbols-svg/svelte';
-  // or weight-specific
-  import { HomeFillW500 } from '@material-symbols-svg/svelte/w500';
-  // or individual imports
-  import { HomeFill, HomeFillW400 } from '@material-symbols-svg/svelte/icons/home';
-</script>
-```
+### Development and hot reload
 
-### Style Variants (Single Package)
+A root or weight import can make the dev server process the entire catalog. If startup is slow, try individual imports like `@material-symbols-svg/svelte/icons/home`. The impact on hot updates depends on the bundler and the edit.
 
-```svelte
-<script lang="ts">
-  // Outlined (default weight: w400)
-  // (equivalent to '@material-symbols-svg/svelte')
-  import { Home, Settings } from '@material-symbols-svg/svelte/outlined';
+[Compare startup and update times](https://github.com/k-s-h-r/material-symbols-svg#development-performance)
+<!-- /generated:guide -->
 
-  // Rounded (default weight: w400)
-  import { Home, Settings } from '@material-symbols-svg/svelte/rounded';
+### Vite configuration
 
-  // Sharp (default weight: w400)
-  import { Home, Settings } from '@material-symbols-svg/svelte/sharp';
-
-  // Outlined weight-specific
-  import { Home, Settings } from '@material-symbols-svg/svelte/outlined/w500';
-
-  // Rounded weight-specific
-  import { Home, Settings } from '@material-symbols-svg/svelte/rounded/w500';
-
-  // Sharp individual icon import
-  import { HomeW400 } from '@material-symbols-svg/svelte/sharp/icons/home';
-</script>
-```
-
-## Component Props
-
-All icons accept standard SVG props:
-
-```svelte
-<script lang="ts">
-  import { Home } from '@material-symbols-svg/svelte';
-</script>
-
-<Home
-  size={24}
-  color="blue"
-  class="icon"
-  style="margin: 10px"
-/>
-```
-
-## Accessibility
-
-- Decorative icons stay `aria-hidden` by default.
-- Expose standalone semantic icons with `aria-label`, `aria-labelledby`, or an SVG `<title>` child.
-- When an icon is inside a button or link, put the accessible name on the interactive wrapper, not on the icon itself.
-
-```svelte
-<script lang="ts">
-  import { Home, Settings } from '@material-symbols-svg/svelte';
-</script>
-
-<Home aria-label="Home" />
-
-<Home>
-  <title>Home</title>
-</Home>
-
-<button type="button" aria-label="Open settings">
-  <Settings />
-</button>
-```
-
-## Bundle Size Optimization
-
-### Tree-shaking Best Practices
-
-> Note: Each icon module currently exports multiple variants (weights `W100` to `W700`, filled variants, and metadata). Importing from `icons/*` narrows the module scope to a single icon, but final bundle size still depends on your bundler and production configuration.
-
-In Svelte 5.55.7 with Vite 8.4.2, changing an individual import to a new icon triggered a browser error and a full reload. To keep hot updates working with `icons/*`, exclude the package from dependency pre-bundling in `vite.config.ts`.
+If switching to a new individual icon causes a full reload, exclude the package from dependency pre-bundling. We tested this with Svelte 5.55.7 and Vite 8.4.2. Add `optimizeDeps` to your existing `vite.config.ts`.
 
 ```ts
 import { svelte } from '@sveltejs/vite-plugin-svelte';
@@ -179,41 +108,12 @@ export default defineConfig({
 });
 ```
 
-See the [development benchmarks](https://github.com/k-s-h-r/material-symbols-svg#development-performance) for Svelte on Vite with no icons, ten root imports and ten individual imports.
+## Related packages
 
-```svelte
-<script lang="ts">
-  // ✅ Load only the home module
-  import { Home, HomeW400 } from '@material-symbols-svg/svelte/icons/home';
-
-  // ✅ Also fine - Root import and `/w400` resolve to the same outlined W400 entry
-  import { Home, Settings } from '@material-symbols-svg/svelte';
-
-  // ❌ Avoid - Imports an entire weight bundle namespace
-  import * as Icons from '@material-symbols-svg/svelte/w400';
-</script>
-```
+<!-- generated:packages -->
+[React](https://www.npmjs.com/package/@material-symbols-svg/react) · [React Native](https://www.npmjs.com/package/@material-symbols-svg/react-native) · [Vue](https://www.npmjs.com/package/@material-symbols-svg/vue) · [Solid 2](https://www.npmjs.com/package/@material-symbols-svg/solid) · [Astro](https://www.npmjs.com/package/@material-symbols-svg/astro) · [Metadata](https://www.npmjs.com/package/@material-symbols-svg/metadata)
+<!-- /generated:packages -->
 
 ## License
 
-This project is licensed under the Apache-2.0 License. See the [LICENSE](../../LICENSE) file for details.
-
-## Acknowledgments
-
-- [Google Material Symbols](https://fonts.google.com/icons) - Original icon designs
-- [Lucide](https://lucide.dev/) - Architecture inspiration for optimal tree-shaking
-
-## Related Packages
-
-- **@material-symbols-svg/react** - React components (Outlined / Rounded / Sharp)
-  - [npm](https://www.npmjs.com/package/@material-symbols-svg/react) | [GitHub](../react)
-- **@material-symbols-svg/vue** - Vue components (Outlined / Rounded / Sharp)
-  - [npm](https://www.npmjs.com/package/@material-symbols-svg/vue) | [GitHub](../vue)
-- **@material-symbols-svg/solid** - Solid 2 components (Outlined / Rounded / Sharp)
-  - [npm](https://www.npmjs.com/package/@material-symbols-svg/solid) | [GitHub](../solid)
-- **@material-symbols-svg/svelte** - Svelte components (Outlined / Rounded / Sharp)
-  - [npm](https://www.npmjs.com/package/@material-symbols-svg/svelte) | [GitHub](../svelte)
-- **@material-symbols-svg/astro** - Astro components (Outlined / Rounded / Sharp)
-  - [npm](https://www.npmjs.com/package/@material-symbols-svg/astro) | [GitHub](../astro)
-- **@material-symbols-svg/react-native** - React Native components (Outlined / Rounded / Sharp)
-  - [npm](https://www.npmjs.com/package/@material-symbols-svg/react-native) | [GitHub](../react-native)
+[Apache-2.0](https://github.com/k-s-h-r/material-symbols-svg/blob/main/LICENSE). Icons by [Google Material Symbols](https://fonts.google.com/icons). Component design inspired by [Lucide](https://lucide.dev/).
