@@ -32,6 +32,8 @@
     "build:react:dev": "pnpm -r --filter=\"./packages/react\" build:dev",
     "build:react-native": "pnpm -r --filter=\"./packages/react-native\" build",
     "build:react-native:dev": "pnpm -r --filter=\"./packages/react-native\" build:dev",
+    "build:solid": "pnpm -r --filter=\"./packages/solid\" build",
+    "build:solid:dev": "pnpm -r --filter=\"./packages/solid\" build:dev",
     "build:svelte": "pnpm -r --filter=\"./packages/svelte*\" build",
     "build:svelte:dev": "pnpm -r --filter=\"./packages/svelte*\" build:dev",
     "build:vue": "pnpm -r --filter=\"./packages/vue*\" build",
@@ -57,6 +59,7 @@
     "publish-packages": "pnpm -r --filter=\"./packages/*\" publish --access public",
     "publish-react": "pnpm -r --filter=\"./packages/react\" --filter=\"./packages/metadata\" publish --access public",
     "publish-react-native": "pnpm -r --filter=\"./packages/react-native\" --filter=\"./packages/metadata\" publish --access public",
+    "publish-solid": "pnpm -r --filter=\"./packages/solid\" --filter=\"./packages/metadata\" publish --access public",
     "publish-svelte": "pnpm -r --filter=\"./packages/svelte*\" --filter=\"./packages/metadata\" publish --access public",
     "publish-vue": "pnpm -r --filter=\"./packages/vue*\" --filter=\"./packages/metadata\" publish --access public",
     "publish-metadata": "pnpm -r --filter=\"./packages/metadata\" publish --access public"

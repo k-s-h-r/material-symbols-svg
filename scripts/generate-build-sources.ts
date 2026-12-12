@@ -3,7 +3,7 @@ import { generatePackageIcons } from './generate-icons.ts';
 import { generateMetadata } from './generate-metadata.ts';
 import { getIconPaths, type IconPathsResult } from './templates/common.ts';
 
-const frameworks = ['astro', 'react', 'react-native', 'svelte', 'vue'];
+const frameworks = ['astro', 'react', 'react-native', 'solid', 'svelte', 'vue'];
 
 async function generateBuildSources(framework?: string): Promise<void> {
   if (framework && !frameworks.includes(framework)) {
