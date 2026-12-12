@@ -157,7 +157,7 @@ export function arePathsIdentical(paths: IconPathsResult): boolean {
   return true;
 }
 
-export function generateRemovedIconJSDoc(paths: IconPathsResult): string {
+function generateRemovedIconJSDoc(paths: IconPathsResult): string {
   if (!paths.removed) {
     return '';
   }
@@ -184,36 +184,51 @@ function generateIconMetadata(iconName: string, style: string): IconMetadata {
   };
 }
 
-/**
- * Generate path data string (common for both React and Vue)
- */
-export function generatePathDataString(
-  componentName: string,
+export function generateIconBody(
+  iconName: string,
   style: string,
   paths: IconPathsResult,
   isIdentical: boolean,
-): { pathDataString: string; metadataString: string } {
+): string {
+  const componentName = toPascalCase(iconName);
   const metadata = generateIconMetadata(paths.name || componentName.toLowerCase(), style);
-  
-  let pathDataString = `/**
- * ${componentName} - Material Symbol (${style})
- * @category ${metadata.category}
- * @style ${style}
- * @weights ${WEIGHTS.join(', ')}
- * @filled ${paths.hasFilledVariant ? 'Available' : 'Uses regular variant'}
- */
-const pathData = {\n  regular: ${JSON.stringify(paths.regular, null, 2)}`;
-  
-  if (!isIdentical) {
-    pathDataString += `,\n  filled: ${JSON.stringify(paths.filled, null, 2)}`;
-  }
-  pathDataString += `\n};\n\n`;
+  const styleLabel = style.charAt(0).toUpperCase() + style.slice(1);
+  const removedIconJSDoc = generateRemovedIconJSDoc(paths);
+  const sharedWeights = WEIGHTS.filter(weight => paths.regular[weight] === paths.filled[weight]);
+  const sharedPaths = sharedWeights.map(weight =>
+    `const pathW${weight} = ${JSON.stringify(paths.regular[weight])};`
+  );
 
-  const metadataString = `const metadata = ${JSON.stringify({
+  function variantExports(variant: 'regular' | 'filled'): string {
+    const filled = variant === 'filled';
+    const name = filled ? `${componentName}Fill` : componentName;
+    const previews = paths.previews[isIdentical ? 'regular' : variant];
+
+    return WEIGHTS.map(weight => {
+      const path = sharedWeights.includes(weight)
+        ? `pathW${weight}`
+        : JSON.stringify(paths[variant][weight]);
+
+      return `/**
+ * ${name} (Weight: ${weight}) - ${styleLabel} style${filled ? ' (Filled)' : ''}
+${removedIconJSDoc} * @preview ![img](data:image/svg+xml;base64,${previews[weight]})
+ */
+export const ${name}W${weight} = /*#__PURE__*/ createMaterialIcon('${iconName}', ${path});`;
+    }).join('\n\n');
+  }
+
+  return `const metadata = ${JSON.stringify({
     ...metadata,
     hasFilledVariant: paths.hasFilledVariant,
     ...(paths.removed ? { removed: true } : {})
-  }, null, 2)};\n\n`;
+  }, null, 2)};
+${sharedPaths.join('\n')}
 
-  return { pathDataString, metadataString };
+${variantExports('regular')}
+
+${variantExports('filled')}
+
+export { ${componentName}W400 as ${componentName}, ${componentName}FillW400 as ${componentName}Fill };
+export const ${componentName}Metadata = metadata;
+`;
 }

@@ -56,3 +56,6 @@ jobs:
         run: |
           pnpm run build
           pnpm run check:dev-imports
+
+      - name: Check tree shaking in built packages
+        run: node --import tsx --test scripts/tree-shaking.test.ts
