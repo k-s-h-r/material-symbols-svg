@@ -48,21 +48,20 @@ export function toPascalCase(str: string): string {
   return result;
 }
 
-/**
- * Generate base64 encoded SVG for preview
- */
-function base64SVG(svgContents: string): string {
-  return Buffer.from(
-    svgContents
-      .replace('<svg', '<svg style="background-color: #fff;"')
-      .replace('width="48"', 'width="24"')
-      .replace('height="48"', 'height="24"')
-      .replace('\n', '')
-      .replace(
-        'fill="currentColor"',
-        'fill="#000"',
-      ),
-  ).toString('base64');
+function svgPreviewUrl(svgContents: string): string {
+  const svg = svgContents
+    .replace('<svg', '<svg style="background:white"')
+    .replace('width="48"', 'width="24"')
+    .replace('height="48"', 'height="24"')
+    .replace('fill="currentColor"', 'fill="#000"')
+    .trim()
+    .replace(/"/g, "'")
+    .replace(/(?<=\d) +(?=[-.\d])/g, ',');
+
+  const encoded = encodeURI(svg).replace(/[#()*]/g, (char: string) =>
+    '%' + char.charCodeAt(0).toString(16).toUpperCase(),
+  );
+  return `data:image/svg+xml,${encoded}`;
 }
 
 function readSvg(file: string): string | undefined {
@@ -100,12 +99,12 @@ export function getIconPaths(iconName: string, style: string): IconPathsResult {
 
     if (regularSvg !== undefined) {
       paths.regular[weight] = regularSvg.match(/ d="(.*?)"/)?.[1];
-      previews.regular[weight] = base64SVG(regularSvg);
+      previews.regular[weight] = svgPreviewUrl(regularSvg);
     }
 
     if (filledSvg !== undefined) {
       paths.filled[weight] = filledSvg.match(/ d="(.*?)"/)?.[1];
-      previews.filled[weight] = base64SVG(filledSvg);
+      previews.filled[weight] = svgPreviewUrl(filledSvg);
       hasFilledVariant = true;
       hasActualFilledFile = true;
     } else {
@@ -157,9 +156,9 @@ export function arePathsIdentical(paths: IconPathsResult): boolean {
   return true;
 }
 
-function generateRemovedIconJSDoc(paths: IconPathsResult): string {
+function generateIconJSDoc(paths: IconPathsResult, preview: string | undefined): string {
   if (!paths.removed) {
-    return '';
+    return preview ? ` * @preview ![img](${preview})\n` : '';
   }
 
   return ` * This icon was removed from upstream Material Symbols and renders empty path data for compatibility.
@@ -193,7 +192,6 @@ export function generateIconBody(
   const componentName = toPascalCase(iconName);
   const metadata = generateIconMetadata(paths.name || componentName.toLowerCase(), style);
   const styleLabel = style.charAt(0).toUpperCase() + style.slice(1);
-  const removedIconJSDoc = generateRemovedIconJSDoc(paths);
   const sharedWeights = WEIGHTS.filter(weight => paths.regular[weight] === paths.filled[weight]);
   const sharedPaths = sharedWeights.map(weight =>
     `const pathW${weight} = ${JSON.stringify(paths.regular[weight])};`
@@ -211,8 +209,7 @@ export function generateIconBody(
 
       return `/**
  * ${name} (Weight: ${weight}) - ${styleLabel} style${filled ? ' (Filled)' : ''}
-${removedIconJSDoc} * @preview ![img](data:image/svg+xml;base64,${previews[weight]})
- */
+${generateIconJSDoc(paths, previews[weight])} */
 export const ${name}W${weight} = /*#__PURE__*/ createMaterialIcon('${iconName}', ${path});`;
     }).join('\n\n');
   }

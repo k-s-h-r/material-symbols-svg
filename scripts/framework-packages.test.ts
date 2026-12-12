@@ -3,7 +3,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import { frameworks } from './frameworks.ts';
-import { WEIGHTS } from './templates/common.ts';
+import { createEmptyIconPaths, getIconPaths, WEIGHTS } from './templates/common.ts';
 
 const root = JSON.parse(readFileSync('package.json', 'utf8'));
 
@@ -21,6 +21,26 @@ test('the build covers every component package and generator template', () => {
 for (const framework of frameworks) {
   const directory = join('packages', framework);
   const pkg = JSON.parse(readFileSync(join(directory, 'package.json'), 'utf8'));
+
+  test(`${framework} embeds an SVG preview for each available icon variant`, async () => {
+    const { generateIconFileContent } = await import(`./templates/${framework}-template.ts`);
+    const paths = getIconPaths('home', 'outlined');
+    const source: string = generateIconFileContent('home', 'outlined', paths, false);
+    const previews = [...source.matchAll(/@preview !\[img\]\(data:image\/svg\+xml,([^\s()]+)\)/g)];
+    const expected = [paths.regular, paths.filled].flatMap(variant => WEIGHTS.map(weight => variant[weight]));
+    assert.equal(previews.length, expected.length);
+    for (const [index, match] of previews.entries()) {
+      const svg = decodeURIComponent(match[1]);
+      assert.match(svg, /^<svg .*width=["']24["'] height=["']24["']/);
+      const path = svg.match(/ d=["']([^"']+)["']/)?.[1];
+      assert.ok(path);
+      assert.equal(path.replace(/,/g, ' '), expected[index]?.replace(/,/g, ' '));
+    }
+
+    const removed = generateIconFileContent('removed', 'outlined', createEmptyIconPaths('removed'), true);
+    assert.match(removed, /@removed/);
+    assert.doesNotMatch(removed, /@preview/);
+  });
 
   test(`${framework} publishes the component distribution and repository metadata`, () => {
     assert.equal(pkg.name, `@material-symbols-svg/${framework}`);
