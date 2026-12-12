@@ -1,6 +1,6 @@
 # Material Symbols SVG
 
-Material Symbols as framework components. This monorepo provides Google's Material Symbols as optimized components for React, Vue, Svelte, Astro, and React Native.
+Material Symbols as framework components. This monorepo provides Google's Material Symbols as optimized components for React, Vue, Solid 2, Svelte, Astro, and React Native.
 
 🌐 **[Documentation](https://material-symbols-svg.com/)**
 
@@ -19,6 +19,7 @@ Material Symbols as framework components. This monorepo provides Google's Materi
 | --- | --- | --- |
 | `@material-symbols-svg/react` | Material Symbols as React components | [npm](https://www.npmjs.com/package/@material-symbols-svg/react) · [README](./packages/react/README.md) |
 | `@material-symbols-svg/vue` | Material Symbols as Vue components | [npm](https://www.npmjs.com/package/@material-symbols-svg/vue) · [README](./packages/vue/README.md) |
+| `@material-symbols-svg/solid` | Material Symbols as Solid 2 components | [npm](https://www.npmjs.com/package/@material-symbols-svg/solid) · [README](./packages/solid/README.md) |
 | `@material-symbols-svg/svelte` | Material Symbols as Svelte components | [npm](https://www.npmjs.com/package/@material-symbols-svg/svelte) · [README](./packages/svelte/README.md) |
 | `@material-symbols-svg/astro` | Material Symbols as Astro components | [npm](https://www.npmjs.com/package/@material-symbols-svg/astro) · [README](./packages/astro/README.md) |
 | `@material-symbols-svg/react-native` | Material Symbols as React Native components | [npm](https://www.npmjs.com/package/@material-symbols-svg/react-native) · [README](./packages/react-native/README.md) |
@@ -50,6 +51,21 @@ export function App() {
       <Settings />
     </div>
   );
+}
+```
+
+### Solid 2
+
+```bash
+npm install @material-symbols-svg/solid
+```
+
+```tsx
+import { Home } from '@material-symbols-svg/solid';
+import { Search } from '@material-symbols-svg/solid/rounded/w300';
+
+export function App() {
+  return <nav><Home title="Home" /><Search size={20} title="Search" /></nav>;
 }
 ```
 

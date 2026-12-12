@@ -11,7 +11,7 @@
  *
  * 実行元:
  * - 各 packages/<package>/package.json の build / build:dev スクリプト
- * - 手動: tsx scripts/generate-icons.ts <outlined|rounded|sharp> [react|vue|react-native|astro|svelte]
+ * - 手動: tsx scripts/generate-icons.ts <outlined|rounded|sharp> [react|vue|react-native|astro|solid|svelte]
  */
 
 import fs from 'node:fs';
@@ -97,7 +97,7 @@ async function loadFrameworkTemplate(framework: string): Promise<FrameworkTempla
   try {
     return (await import(`./templates/${framework}-template.ts`)) as FrameworkTemplate;
   } catch {
-    throw new Error(`Unknown framework: ${framework}. Supported frameworks: react, vue, react-native, astro, svelte`);
+    throw new Error(`Unknown framework: ${framework}. Supported frameworks: react, vue, react-native, astro, solid, svelte`);
   }
 }
 
