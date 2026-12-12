@@ -207,6 +207,8 @@ This project is licensed under the Apache-2.0 License. See the [LICENSE](../../L
   - [npm](https://www.npmjs.com/package/@material-symbols-svg/react) | [GitHub](../react)
 - **@material-symbols-svg/vue** - Vue components (Outlined / Rounded / Sharp)
   - [npm](https://www.npmjs.com/package/@material-symbols-svg/vue) | [GitHub](../vue)
+- **@material-symbols-svg/solid** - Solid 2 components (Outlined / Rounded / Sharp)
+  - [npm](https://www.npmjs.com/package/@material-symbols-svg/solid) | [GitHub](../solid)
 - **@material-symbols-svg/svelte** - Svelte components (Outlined / Rounded / Sharp)
   - [npm](https://www.npmjs.com/package/@material-symbols-svg/svelte) | [GitHub](../svelte)
 - **@material-symbols-svg/astro** - Astro components (Outlined / Rounded / Sharp)

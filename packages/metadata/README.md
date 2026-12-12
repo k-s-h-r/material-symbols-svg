@@ -123,6 +123,7 @@ type RemovedIconIndex = {
 
 - [`@material-symbols-svg/react`](https://www.npmjs.com/package/@material-symbols-svg/react) - React components (Outlined / Rounded / Sharp)
 - [`@material-symbols-svg/vue`](https://www.npmjs.com/package/@material-symbols-svg/vue) - Vue components (Outlined / Rounded / Sharp)
+- [`@material-symbols-svg/solid`](https://www.npmjs.com/package/@material-symbols-svg/solid) - Solid 2 components (Outlined / Rounded / Sharp)
 - [`@material-symbols-svg/astro`](https://www.npmjs.com/package/@material-symbols-svg/astro) - Astro components (Outlined / Rounded / Sharp)
 - [`@material-symbols-svg/svelte`](https://www.npmjs.com/package/@material-symbols-svg/svelte) - Svelte components (Outlined / Rounded / Sharp)
 
