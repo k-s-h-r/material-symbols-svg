@@ -1,12 +1,11 @@
 import { generatePackageExports } from './generate-exports.ts';
 import { generatePackageIcons } from './generate-icons.ts';
 import { generateMetadata } from './generate-metadata.ts';
+import { frameworks } from './frameworks.ts';
 import { getIconPaths, type IconPathsResult } from './templates/common.ts';
 
-const frameworks = ['astro', 'react', 'react-native', 'solid', 'svelte', 'vue'];
-
 async function generateBuildSources(framework?: string): Promise<void> {
-  if (framework && !frameworks.includes(framework)) {
+  if (framework && !frameworks.some(name => name === framework)) {
     throw new Error(`Unknown framework: ${framework}. Supported frameworks: ${frameworks.join(', ')}`);
   }
 

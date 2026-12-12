@@ -17,10 +17,7 @@ const BASE_ICONS = [
   'ArrowForward' 
 ] as const;
 
-/**
- * PascalCase名からkebab-case/snake_caseに変換
- */
-function toKebabCase(str: string): string {
+export function toKebabCase(str: string): string {
   return str.replace(/([a-z0-9])([A-Z])/g, '$1-$2').toLowerCase();
 }
 

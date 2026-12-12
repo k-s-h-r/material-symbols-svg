@@ -2,6 +2,7 @@ name: CI
 
 on:
   pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -38,3 +39,17 @@ jobs:
 
       - name: Run lint
         run: pnpm lint
+
+      - name: Check development imports with a reduced catalog
+        if: github.event_name == 'pull_request'
+        run: |
+          pnpm run build:dev
+          pnpm run check:dev-imports --smoke
+
+      - name: Check development imports with the full catalog
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          npm_config_workspace_concurrency: "1"
+        run: |
+          pnpm run build
+          pnpm run check:dev-imports
