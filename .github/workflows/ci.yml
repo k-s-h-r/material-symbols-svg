@@ -59,3 +59,10 @@ jobs:
 
       - name: Check tree shaking in built packages
         run: node --import tsx --test scripts/tree-shaking.test.ts
+
+      - name: Build metadata for README examples
+        if: github.event_name == 'pull_request'
+        run: pnpm run build:metadata
+
+      - name: Check generated READMEs and example imports
+        run: pnpm run check:readmes

@@ -1,23 +1,16 @@
-# Material Symbols SVG / React Native
+# Material Symbols SVG for React Native
 
-Material Symbols as React Native components. This package provides Google's Material Symbols in **Outlined (default), Rounded, and Sharp** styles as optimized React Native components, using **react-native-svg** for better performance, comprehensive weight support and tree-shaking-friendly output.
+Render Google Material Symbols in React Native with `react-native-svg`. Install both packages in your React Native project.
 
-🌐 **[Documentation](https://material-symbols-svg.com/)**
+<!-- generated:overview -->
+**3,949 icons** · 3 styles · 7 weights · Regular and filled shapes · TypeScript
 
-## Features
-
-- 🎨 **3,836+ Icons** - Complete Material Symbols collection
-- 🎭 **3 Style Variants** - Outlined, Rounded, Sharp
-- ⚖️ **7 Weight Variants** - From 100 (thin) to 700 (bold)
-- 🌳 **Tree-shaking Friendly** - Bundler-dependent optimization
-- 📦 **TypeScript Support** - Full type safety out of the box
-- 📱 **React Native Ready** - Built on top of react-native-svg
-- ⚡ **Optimized Performance** - Designed for ESM tree-shaking
-- 🎭 **Fill Variants** - Both outlined and filled versions available
+[Browse icons](https://material-symbols-svg.com/) · [Import guide](#import-guide) · [Props](#component-props) · [IDE preview](#ide-preview) · [Performance](#performance)
+<!-- /generated:overview -->
 
 ## Installation
 
-```bash
+```sh
 npm install @material-symbols-svg/react-native react-native-svg
 # or
 pnpm add @material-symbols-svg/react-native react-native-svg
@@ -25,170 +18,100 @@ pnpm add @material-symbols-svg/react-native react-native-svg
 yarn add @material-symbols-svg/react-native react-native-svg
 ```
 
-## Quick Start
+## Quick start
 
 ```tsx
 import React from 'react';
 import { View } from 'react-native';
-import { Home, Settings, Search } from '@material-symbols-svg/react-native';
+import { Home, Search } from '@material-symbols-svg/react-native';
+import { FavoriteFill } from '@material-symbols-svg/react-native/rounded/w700';
 
-export function App() {
+export default function Toolbar() {
   return (
-    <View>
-      <Home />
-      <Settings color="#2563eb" />
-      <Search size={20} />
+    <View style={{ flexDirection: 'row' }}>
+      <Home color="#334155" />
+      <Search color="#334155" size={20} />
+      <FavoriteFill color="crimson" testID="favorite" />
     </View>
   );
 }
 ```
 
-## Usage
+<!-- generated:guide -->
+## Import guide
 
-### Basic Import (Default Weight 400)
+Start with the package root for Outlined icons at weight 400. Add `/rounded` or `/sharp` to change the style. You can also spell out the default with `/outlined`.
 
-```tsx
-import { Home, Settings, Menu } from '@material-symbols-svg/react-native';
+Choose weights from **100 to 700** in steps of 100. There are two ways to select a weight.
+
+- **One weight for several icons** — put the weight in the import path, as in `/w500`. The component name stays `HomeFill`.
+- **Several weights of one icon** — import from `/icons/home` and put the weight in the name, as in `HomeFillW500`.
+
+| Import | Style | Weight |
+| --- | --- | ---: |
+| `import { Home } from '@material-symbols-svg/react-native'` | Outlined | 400 |
+| `import { HomeFill } from '@material-symbols-svg/react-native/w500'` | Outlined | 500 |
+| `import { Home } from '@material-symbols-svg/react-native/rounded'` | Rounded | 400 |
+| `import { HomeFill } from '@material-symbols-svg/react-native/sharp/w700'` | Sharp | 700 |
+| `import { HomeW200 } from '@material-symbols-svg/react-native/icons/home'` | Outlined | 200 |
+| `import { HomeFillW500 } from '@material-symbols-svg/react-native/rounded/icons/home'` | Rounded | 500 |
+
+Individual modules use kebab-case filenames. For example, `arrow_forward` becomes `ArrowForward` in code and `arrow-forward` in the path.
+
+```ts
+import { ArrowForward } from '@material-symbols-svg/react-native/icons/arrow-forward';
+import { Home, HomeFillW700 } from '@material-symbols-svg/react-native/icons/home';
 ```
 
-### Weight-Specific Imports
+Here `Home` is an alias for `HomeW400`. The same rule applies to `HomeFill` and `HomeFillW400`.
+
+## Component props
+
+| Prop | Type | Default | What it controls |
+| --- | --- | --- | --- |
+| `size` | `number` or `string` | `24` | Sets both width and height. |
+| `color` | `string` | — | Sets the color used by `currentColor`. |
+| `fill` | `SvgProps["fill"]` | `currentColor` on the path | Overrides the SVG paint. |
+| `testID` | `string` | — | Identifies the SVG in native tests. |
+
+**Shape and color are separate.** Use `HomeFill` for the filled shape. Use `color` to tint either shape. Setting `fill="none"` can make the path invisible.
+
+The component forwards `SvgProps` and refs to `Svg` from `react-native-svg`. The package exports `IconProps` and `MaterialSymbolsComponent` for TypeScript.
+
+## IDE preview
+
+Hover over `HomeFillW700` in a TypeScript file in VS Code to see the actual icon at weight 700. The SVG preview is embedded in the type declarations and works offline.
+
+<img src="https://raw.githubusercontent.com/k-s-h-r/material-symbols-svg/main/docs/images/vscode-icon-preview.png" width="562" alt="VS Code hover showing the filled Home icon at weight 700 in the Outlined style" />
+
+## Performance
+
+### Tree-shaking best practices
+
+Use named imports. In a production build, a bundler that supports tree shaking can drop unused icons, weights, and fills. In an [esbuild test](https://github.com/k-s-h-r/material-symbols-svg/blob/main/scripts/tree-shaking.test.ts), importing `Home` and `SearchFillW700` retained just those two SVG paths.
+
+### Development and hot reload
+
+A root or weight import can make the dev server process the entire catalog. If startup is slow, try individual imports like `@material-symbols-svg/react-native/icons/home`. The impact on hot updates depends on the bundler and the edit.
+
+[Compare startup and update times](https://github.com/k-s-h-r/material-symbols-svg#development-performance)
+<!-- /generated:guide -->
+
+### Metro
+
+To limit how many modules Metro processes, import icons directly. A weight entry such as `/w400` still exports the full catalog.
 
 ```tsx
-// Thin (100)
-import { Home, Settings } from '@material-symbols-svg/react-native/w100';
-
-// Light (200)
-import { Home, Settings } from '@material-symbols-svg/react-native/w200';
-
-// Regular (300)
-import { Home, Settings } from '@material-symbols-svg/react-native/w300';
-
-// Medium (400) - Default
-import { Home, Settings } from '@material-symbols-svg/react-native/w400';
-
-// Semi-bold (500)
-import { Home, Settings } from '@material-symbols-svg/react-native/w500';
-
-// Bold (600)
-import { Home, Settings } from '@material-symbols-svg/react-native/w600';
-
-// Extra-bold (700)
-import { Home, Settings } from '@material-symbols-svg/react-native/w700';
+import { Home } from '@material-symbols-svg/react-native/icons/home';
+import { FavoriteFillW700 } from '@material-symbols-svg/react-native/rounded/icons/favorite';
 ```
 
-### Individual Icon Imports (Most Tree-shaking-friendly)
+## Related packages
 
-```tsx
-import { Home, HomeW400 } from '@material-symbols-svg/react-native/icons/home';
-import { SettingsW500 } from '@material-symbols-svg/react-native/icons/settings';
-```
-
-### Filled Variants
-
-```tsx
-import { HomeFill, SettingsFill } from '@material-symbols-svg/react-native';
-// or weight-specific
-import { HomeFillW500 } from '@material-symbols-svg/react-native/w500';
-// or individual imports
-import { HomeFill, HomeFillW400 } from '@material-symbols-svg/react-native/icons/home';
-```
-
-### Style Variants (Single Package)
-
-```tsx
-// Outlined (default weight: w400)
-// (equivalent to '@material-symbols-svg/react-native')
-import { Home, Settings } from '@material-symbols-svg/react-native/outlined';
-
-// Rounded (default weight: w400)
-import { Home, Settings } from '@material-symbols-svg/react-native/rounded';
-
-// Sharp (default weight: w400)
-import { Home, Settings } from '@material-symbols-svg/react-native/sharp';
-
-// Outlined weight-specific
-import { Home, Settings } from '@material-symbols-svg/react-native/outlined/w500';
-
-// Rounded weight-specific
-import { Home, Settings } from '@material-symbols-svg/react-native/rounded/w500';
-
-// Sharp individual icon import
-import { HomeW400 } from '@material-symbols-svg/react-native/sharp/icons/home';
-```
-
-## Component Props
-
-All icons accept `react-native-svg` `SvgProps` plus the following convenience props:
-
-```tsx
-import { Home } from '@material-symbols-svg/react-native';
-
-<Home
-  size={24}
-  color="tomato"
-  fill="none"
-  testID="home-icon"
-/>
-```
-
-## Accessibility
-
-- Decorative icons are not exposed unless you pass accessibility props explicitly.
-- Use `accessibilityLabel` only when the icon itself is the semantic image.
-- When the icon is inside `Pressable` or another control, label the wrapper instead of the icon.
-
-```tsx
-import { Pressable } from 'react-native';
-import { Home, Settings } from '@material-symbols-svg/react-native';
-
-<Home accessibilityRole="image" accessibilityLabel="Home" accessible />
-
-<Pressable accessibilityRole="button" accessibilityLabel="Open settings">
-  <Settings />
-</Pressable>
-```
-
-## Bundle Size Optimization
-
-### Tree-shaking Best Practices
-
-> Note: Each icon module currently exports multiple variants (weights `W100` to `W700`, filled variants, and metadata). Importing from `icons/*` narrows the module scope to a single icon, but final bundle size still depends on your bundler and production configuration.
-
-```tsx
-// ✅ Good - Only imports specific icons
-import { Home, Settings } from '@material-symbols-svg/react-native/w400';
-
-// ✅ Better - Often smaller bundles (bundler-dependent)
-import { Home, HomeW400 } from '@material-symbols-svg/react-native/icons/home';
-
-// ❌ Avoid - Imports entire weight bundle
-import * as Icons from '@material-symbols-svg/react-native/w400';
-```
-
-### Metro and Bundler Notes
-
-Use `/icons/home` to limit the modules Metro processes during development. A weight entry such as `/w400` still exports the full catalog. See the [development benchmarks](https://github.com/k-s-h-r/material-symbols-svg#development-performance) for React Native on Metro with no icons, ten root imports and ten individual imports.
+<!-- generated:packages -->
+[React](https://www.npmjs.com/package/@material-symbols-svg/react) · [Vue](https://www.npmjs.com/package/@material-symbols-svg/vue) · [Svelte](https://www.npmjs.com/package/@material-symbols-svg/svelte) · [Solid 2](https://www.npmjs.com/package/@material-symbols-svg/solid) · [Astro](https://www.npmjs.com/package/@material-symbols-svg/astro) · [Metadata](https://www.npmjs.com/package/@material-symbols-svg/metadata)
+<!-- /generated:packages -->
 
 ## License
 
-This project is licensed under the Apache-2.0 License. See the [LICENSE](../../LICENSE) file for details.
-
-## Acknowledgments
-
-- [Google Material Symbols](https://fonts.google.com/icons) - Original icon designs
-- [Lucide](https://lucide.dev/) - Architecture inspiration for optimal tree-shaking
-
-## Related Packages
-
-- **@material-symbols-svg/react** - React components (Outlined / Rounded / Sharp)
-  - [npm](https://www.npmjs.com/package/@material-symbols-svg/react) | [GitHub](../react)
-- **@material-symbols-svg/vue** - Vue components (Outlined / Rounded / Sharp)
-  - [npm](https://www.npmjs.com/package/@material-symbols-svg/vue) | [GitHub](../vue)
-- **@material-symbols-svg/solid** - Solid 2 components (Outlined / Rounded / Sharp)
-  - [npm](https://www.npmjs.com/package/@material-symbols-svg/solid) | [GitHub](../solid)
-- **@material-symbols-svg/svelte** - Svelte components (Outlined / Rounded / Sharp)
-  - [npm](https://www.npmjs.com/package/@material-symbols-svg/svelte) | [GitHub](../svelte)
-- **@material-symbols-svg/astro** - Astro components (Outlined / Rounded / Sharp)
-  - [npm](https://www.npmjs.com/package/@material-symbols-svg/astro) | [GitHub](../astro)
-- **@material-symbols-svg/react-native** - React Native components (Outlined / Rounded / Sharp)
-  - [npm](https://www.npmjs.com/package/@material-symbols-svg/react-native) | [GitHub](../react-native)
+[Apache-2.0](https://github.com/k-s-h-r/material-symbols-svg/blob/main/LICENSE). Icons by [Google Material Symbols](https://fonts.google.com/icons). Component design inspired by [Lucide](https://lucide.dev/).

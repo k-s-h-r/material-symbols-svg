@@ -1,67 +1,109 @@
 # Material Symbols SVG for Solid 2
 
-Use Google Material Symbols as inline SVG components in Solid 2. The same imports work in the browser and during server rendering.
+Render Google Material Symbols as inline SVGs in the browser or on the server. Use this package in a Solid 2 project with `solid-js` and `@solidjs/web` installed.
+
+<!-- generated:overview -->
+**3,949 icons** · 3 styles · 7 weights · Regular and filled shapes · TypeScript
+
+[Browse icons](https://material-symbols-svg.com/) · [Import guide](#import-guide) · [Props](#component-props) · [IDE preview](#ide-preview) · [Performance](#performance)
+<!-- /generated:overview -->
 
 ## Installation
 
-In a Solid 2 app with `solid-js` and `@solidjs/web` installed, run
-
 ```sh
 npm install @material-symbols-svg/solid
+# or
+pnpm add @material-symbols-svg/solid
+# or
+yarn add @material-symbols-svg/solid
 ```
 
 For TypeScript, set `jsx` to `preserve` and `jsxImportSource` to `@solidjs/web` in your compiler options.
 
-## Usage
+## Quick start
 
 ```tsx
-import { Home } from '@material-symbols-svg/solid';
+import { Home, Search } from '@material-symbols-svg/solid';
 import { FavoriteFill } from '@material-symbols-svg/solid/rounded/w700';
-import { SearchW300 } from '@material-symbols-svg/solid/sharp/icons/search';
 
 export function Navigation() {
   return (
     <nav>
       <a href="/"><Home /> Home</a>
-      <a href="/favorites"><FavoriteFill color="crimson" size={20} /> Favorites</a>
-      <a href="/search" aria-label="Search"><SearchW300 /></a>
+      <a href="/search"><Search size={20} /> Search</a>
+      <a href="/favorites"><FavoriteFill color="crimson" /> Favorites</a>
     </nav>
   );
 }
 ```
 
-The default style is Outlined and the default weight is 400. Choose a style with `/outlined`, `/rounded` or `/sharp`. Append a weight from `/w100` through `/w700` in steps of 100. Individual modules such as `/icons/home` export `Home`, `HomeFill` and their weighted variants such as `HomeW300` and `HomeFillW700`.
+<!-- generated:guide -->
+## Import guide
 
-See the [development benchmarks](https://github.com/k-s-h-r/material-symbols-svg#development-performance) for Solid on Vite with no icons, ten root imports and ten individual imports.
+Start with the package root for Outlined icons at weight 400. Add `/rounded` or `/sharp` to change the style. You can also spell out the default with `/outlined`.
 
-## SVG props
+Choose weights from **100 to 700** in steps of 100. There are two ways to select a weight.
 
-- `size` sets width and height. It accepts a number or a CSS length and defaults to 24.
-- Icons inherit the text color. Set `color` to override it while keeping other inline styles.
-- `fill` sets the SVG paint. Use the `Fill` component variant to change the icon shape.
-- Pass SVG attributes, `class`, `style`, event handlers and `ref` directly to the component. The package exports `IconProps` and `MaterialSymbolsComponent` for TypeScript.
+- **One weight for several icons** — put the weight in the import path, as in `/w500`. The component name stays `HomeFill`.
+- **Several weights of one icon** — import from `/icons/home` and put the weight in the name, as in `HomeFillW500`.
 
-Decorative icons have `aria-hidden="true"` by default. A title, role, ARIA attribute or child content removes that default. Use a label for an icon that conveys meaning on its own.
+| Import | Style | Weight |
+| --- | --- | ---: |
+| `import { Home } from '@material-symbols-svg/solid'` | Outlined | 400 |
+| `import { HomeFill } from '@material-symbols-svg/solid/w500'` | Outlined | 500 |
+| `import { Home } from '@material-symbols-svg/solid/rounded'` | Rounded | 400 |
+| `import { HomeFill } from '@material-symbols-svg/solid/sharp/w700'` | Sharp | 700 |
+| `import { HomeW200 } from '@material-symbols-svg/solid/icons/home'` | Outlined | 200 |
+| `import { HomeFillW500 } from '@material-symbols-svg/solid/rounded/icons/home'` | Rounded | 500 |
 
-```tsx
-import { Check } from '@material-symbols-svg/solid';
+Individual modules use kebab-case filenames. For example, `arrow_forward` becomes `ArrowForward` in code and `arrow-forward` in the path.
 
-export function Saved() {
-  return <Check role="img" title="Saved" color="green" style={{ opacity: 0.9 }} />;
-}
+```ts
+import { ArrowForward } from '@material-symbols-svg/solid/icons/arrow-forward';
+import { Home, HomeFillW700 } from '@material-symbols-svg/solid/icons/home';
 ```
 
-## Related Packages
+Here `Home` is an alias for `HomeW400`. The same rule applies to `HomeFill` and `HomeFillW400`.
 
-- **@material-symbols-svg/react** - React components (Outlined / Rounded / Sharp)
-  - [npm](https://www.npmjs.com/package/@material-symbols-svg/react) | [GitHub](../react)
-- **@material-symbols-svg/vue** - Vue components (Outlined / Rounded / Sharp)
-  - [npm](https://www.npmjs.com/package/@material-symbols-svg/vue) | [GitHub](../vue)
-- **@material-symbols-svg/solid** - Solid 2 components (Outlined / Rounded / Sharp)
-  - [npm](https://www.npmjs.com/package/@material-symbols-svg/solid) | [GitHub](../solid)
-- **@material-symbols-svg/svelte** - Svelte components (Outlined / Rounded / Sharp)
-  - [npm](https://www.npmjs.com/package/@material-symbols-svg/svelte) | [GitHub](../svelte)
-- **@material-symbols-svg/astro** - Astro components (Outlined / Rounded / Sharp)
-  - [npm](https://www.npmjs.com/package/@material-symbols-svg/astro) | [GitHub](../astro)
-- **@material-symbols-svg/react-native** - React Native components (Outlined / Rounded / Sharp)
-  - [npm](https://www.npmjs.com/package/@material-symbols-svg/react-native) | [GitHub](../react-native)
+## Component props
+
+| Prop | Type | Default | What it controls |
+| --- | --- | --- | --- |
+| `size` | `number` or `string` | `24` | Sets both width and height. |
+| `color` | `string` | Inherited | Sets the color used by `currentColor`. |
+| `fill` | `string` | `currentColor` on the path | Overrides the SVG paint. |
+| `class` | `string` | — | Adds CSS classes to the SVG. |
+| `title` | `string` | — | Adds an SVG `<title>` element. |
+
+**Shape and color are separate.** Use `HomeFill` for the filled shape. Use `color` to tint either shape. Setting `fill="none"` can make the path invisible.
+
+Pass standard SVG attributes directly. The package exports `IconProps` and `MaterialSymbolsComponent` for TypeScript.
+
+## IDE preview
+
+Hover over `HomeFillW700` in a TypeScript file in VS Code to see the actual icon at weight 700. The SVG preview is embedded in the type declarations and works offline.
+
+<img src="https://raw.githubusercontent.com/k-s-h-r/material-symbols-svg/main/docs/images/vscode-icon-preview.png" width="562" alt="VS Code hover showing the filled Home icon at weight 700 in the Outlined style" />
+
+## Performance
+
+### Tree-shaking best practices
+
+Use named imports. In a production build, a bundler that supports tree shaking can drop unused icons, weights, and fills. In an [esbuild test](https://github.com/k-s-h-r/material-symbols-svg/blob/main/scripts/tree-shaking.test.ts), importing `Home` and `SearchFillW700` retained just those two SVG paths.
+
+### Development and hot reload
+
+A root or weight import can make the dev server process the entire catalog. If startup is slow, try individual imports like `@material-symbols-svg/solid/icons/home`. The impact on hot updates depends on the bundler and the edit.
+
+[Compare startup and update times](https://github.com/k-s-h-r/material-symbols-svg#development-performance)
+<!-- /generated:guide -->
+
+## Related packages
+
+<!-- generated:packages -->
+[React](https://www.npmjs.com/package/@material-symbols-svg/react) · [React Native](https://www.npmjs.com/package/@material-symbols-svg/react-native) · [Vue](https://www.npmjs.com/package/@material-symbols-svg/vue) · [Svelte](https://www.npmjs.com/package/@material-symbols-svg/svelte) · [Astro](https://www.npmjs.com/package/@material-symbols-svg/astro) · [Metadata](https://www.npmjs.com/package/@material-symbols-svg/metadata)
+<!-- /generated:packages -->
+
+## License
+
+[Apache-2.0](https://github.com/k-s-h-r/material-symbols-svg/blob/main/LICENSE). Icons by [Google Material Symbols](https://fonts.google.com/icons). Component design inspired by [Lucide](https://lucide.dev/).
