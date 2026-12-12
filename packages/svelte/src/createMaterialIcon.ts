@@ -24,3 +24,15 @@ export default function createMaterialIcon(
 
   return MaterialIcon;
 }
+
+export const warnedRemovedIcons = /*#__PURE__*/ new Set<string>();
+
+export function withRemovalWarning(
+  Icon: MaterialSymbolsComponent,
+  warn: () => void,
+): MaterialSymbolsComponent {
+  return (internals, props) => {
+    warn();
+    return Icon(internals, props);
+  };
+}

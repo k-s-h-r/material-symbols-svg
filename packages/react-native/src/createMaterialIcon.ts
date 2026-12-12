@@ -49,3 +49,17 @@ export default function createMaterialIcon(
 
   return MaterialIcon;
 }
+
+export const warnedRemovedIcons = /*#__PURE__*/ new Set<string>();
+
+export function withRemovalWarning(
+  Icon: MaterialSymbolsComponent,
+  warn: () => void,
+): MaterialSymbolsComponent {
+  const Wrapped = forwardRef<ComponentRef<typeof Svg>, IconProps>((props, ref) => {
+    warn();
+    return createElement(Icon, { ...props, ref });
+  });
+  Wrapped.displayName = Icon.displayName;
+  return Wrapped;
+}

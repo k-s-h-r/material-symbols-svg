@@ -46,3 +46,15 @@ export default function createMaterialIcon(iconName: string, pathData: string): 
     }, rest));
   };
 }
+
+export const warnedRemovedIcons = /*#__PURE__*/ new Set<string>();
+
+export function withRemovalWarning(
+  Icon: MaterialSymbolsComponent,
+  warn: () => void,
+): MaterialSymbolsComponent {
+  return (props) => {
+    warn();
+    return createComponent(Icon, props);
+  };
+}

@@ -75,3 +75,12 @@ export function createMaterialIcon(
 }
 
 export { type IconProps, type MaterialSymbolsComponent };
+
+export const warnedRemovedIcons = /*#__PURE__*/ new Set<string>();
+
+export function withRemovalWarning(
+  Icon: MaterialSymbolsComponent,
+  warn: () => void,
+): MaterialSymbolsComponent {
+  return Object.assign(Icon, { beforeCreate: warn });
+}

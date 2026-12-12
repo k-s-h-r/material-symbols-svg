@@ -149,6 +149,12 @@ import { Home, Settings } from '@material-symbols-svg/react';
 </button>
 ```
 
+### Removed icons
+
+When Material Symbols removes an icon, its exports remain available for compatibility and render an empty SVG. Editors that support `@deprecated` show the removal version. Choose a replacement from the current catalog.
+
+With `NODE_ENV=development`, the first render logs a warning once per icon name in each loaded package, across styles, weights, and fills. Importing an icon alone does not trigger a warning. Production builds stay silent.
+
 ## Bundle Size Optimization
 
 > Note: Each icon module currently contains multiple variants (weights `W100` to `W700`, filled variants, and metadata). Importing from `icons/*` narrows the module scope to a single icon, but final bundle size still depends on your bundler and production settings.
