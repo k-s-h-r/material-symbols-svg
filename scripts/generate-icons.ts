@@ -239,7 +239,6 @@ function processStyle(
     const paths = hasRegularPaths ? iconPaths : createEmptyIconPaths(iconName);
 
     const kebabCaseName = iconName.replace(/_/g, '-');
-    // For package files: only include fill data if it's different from regular
     const isIdentical = arePathsIdentical(paths);
 
     if (typeof template.generateIconFiles === 'function') {
