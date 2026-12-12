@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.19.2] - 2026-12-12
+
+### Smaller bundles and downloads
+
+You can keep your existing imports. This release improves tree shaking and reduces package downloads for Astro, React, React Native, Solid, Svelte, and Vue.
+
+- **Application bundles** ([#85](https://github.com/k-s-h-r/material-symbols-svg/pull/85)). Bundlers can now drop unused weights and fills from an icon module. In our esbuild test, importing `Home` and `SearchFillW700` retained just the two requested SVG paths, down from 21. Savings depend on your bundler and imports.
+- **Package downloads** ([#86](https://github.com/k-s-h-r/material-symbols-svg/pull/86)). Type declarations now embed SVG previews as compact data URLs. VS Code still shows each weight and fill offline. In full React builds, the two changes together reduced the compressed npm package from 55.64 MB to 40.12 MB (28%) with the same 23,865 files.
+
+The default weight remains 400. No migration or configuration changes are required.
+
+[Full changelog](https://github.com/k-s-h-r/material-symbols-svg/compare/v0.19.0...v0.19.2)
+
 ## [0.19.0] - 2026-12-12
 
 <!-- weekly-icon-update:start -->
@@ -396,7 +409,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Internal
 - Add automatic version management system
 
-[Unreleased]: https://github.com/k-s-h-r/material-symbols-svg/compare/v0.19.0...HEAD
+[Unreleased]: https://github.com/k-s-h-r/material-symbols-svg/compare/v0.19.2...HEAD
+[0.19.2]: https://github.com/k-s-h-r/material-symbols-svg/compare/v0.19.0...v0.19.2
 [0.19.0]: https://github.com/k-s-h-r/material-symbols-svg/compare/v0.18.0...v0.19.0
 [0.18.0]: https://github.com/k-s-h-r/material-symbols-svg/compare/v0.17.0...v0.18.0
 [0.17.0]: https://github.com/k-s-h-r/material-symbols-svg/compare/v0.16.0...v0.17.0
