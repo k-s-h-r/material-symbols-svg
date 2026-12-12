@@ -33,6 +33,14 @@ describe('astro icon rendering', () => {
     expect(html).toContain('style="color: red;"');
   });
 
+  it('preserves caller styles alongside the icon color', async () => {
+    const html = await container.renderToString(Icon, {
+      props: { color: 'red', style: 'display: block' },
+    });
+    expect(html).toContain('display: block');
+    expect(html).toContain('color: red');
+  });
+
   it('keeps decorative icons hidden by default and exposes labeled icons', async () => {
     const decorative = await container.renderToString(Icon);
     const labeled = await container.renderToString(Icon, {

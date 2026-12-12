@@ -27,6 +27,7 @@ describe('react-native icons', () => {
     expect(svg.props.viewBox).toBe('0 -960 960 960');
     expect(svg.props.fill).toBe('none');
     expect(svg.props.accessibilityRole).toBeUndefined();
+    expect(svg.props.accessible).toBeUndefined();
     expect(path.props.fill).toBe('currentColor');
   });
 
