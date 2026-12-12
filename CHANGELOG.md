@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.19.3] - 2026-12-13
+
+### Warnings for removed icons
+
+Astro, React, React Native, Solid, Svelte, and Vue now help you find icons that Material Symbols has removed. Existing imports still work and render an empty SVG for compatibility.
+
+- **In your editor**, removed icons are marked `@deprecated`. The message includes the upstream version that removed the icon when available.
+- **In development** (`NODE_ENV=development`), the first render logs a warning. For example, rendering `Backup` and then `BackupFillW700` produces one warning for `Backup`. Each loaded package shares the warning across styles, weights, and fills.
+
+Imports alone and production builds stay silent. If you see a warning, replace the removed icon with one from the current catalog.
+
+[Pull request #87](https://github.com/k-s-h-r/material-symbols-svg/pull/87) · [Full changelog](https://github.com/k-s-h-r/material-symbols-svg/compare/v0.19.2...v0.19.3)
+
 ## [0.19.2] - 2026-12-12
 
 ### Smaller bundles and downloads
@@ -409,7 +422,8 @@ The default weight remains 400. No migration or configuration changes are requir
 ### Internal
 - Add automatic version management system
 
-[Unreleased]: https://github.com/k-s-h-r/material-symbols-svg/compare/v0.19.2...HEAD
+[Unreleased]: https://github.com/k-s-h-r/material-symbols-svg/compare/v0.19.3...HEAD
+[0.19.3]: https://github.com/k-s-h-r/material-symbols-svg/compare/v0.19.2...v0.19.3
 [0.19.2]: https://github.com/k-s-h-r/material-symbols-svg/compare/v0.19.0...v0.19.2
 [0.19.0]: https://github.com/k-s-h-r/material-symbols-svg/compare/v0.18.0...v0.19.0
 [0.18.0]: https://github.com/k-s-h-r/material-symbols-svg/compare/v0.17.0...v0.18.0
