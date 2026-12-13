@@ -1,0 +1,38 @@
+const weights = WEIGHTS
+const fixed = n => Math.round(n * 16384) / 16384
+
+function range(n,min,max) {
+  if (!Number.isFinite(n) || n<min || n>max) throw RangeError('Invalid axis value: '+n)
+}
+
+function mapWeight(weight) {
+  const w=fixed((weight-400)/300)
+  for (let i=1;i<weights.length;i++) {
+    const [a,from]=weights[i-1], [b,to]=weights[i]
+    if (w<=b) return fixed(from+(w-a)*(to-from)/(b-a))
+  }
+}
+
+export function path([normal,full], axes={}) {
+  const { weight=400, fillAmount=0OTHER_AXES } = axes
+  range(weight,100,700)
+  range(fillAmount,0,1)OTHER_CHECKS
+  const factors=[0,fixed(fillAmount),mapWeight(weight)OTHER_FACTORS]
+  const [commands,base,regions]=full && factors[1]>=SWITCH ? full : normal
+  const points=base.slice()
+  for(const [region,deltas] of regions) {
+    let scale=1
+    for(const k of region) scale*=Math.max(0,Math.sign(k)*factors[Math.abs(k)])
+    if(scale) for(let i=0;i<points.length;i++) points[i]+=scale*deltas[i]
+  }
+  let index=0, d=''
+  for(const c of commands) {
+    d+=c
+    const count=c==='Z' ? 0 : c==='Q' ? 4 : 2
+    for(let i=0;i<count;i++) {
+      if(i) d+=' '
+      d+=Math.round(points[index++]*1000)/1000
+    }
+  }
+  return d
+}

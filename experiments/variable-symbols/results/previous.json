@@ -1,0 +1,33 @@
+{
+  "comparisons": 6000,
+  "maxCoordinateError": 0.00100000000009004,
+  "gzip9": {
+    "favorite": {
+      "static": 335,
+      "weight-fill": {
+        "modulesOnly": 1617,
+        "withRuntime": 2347
+      },
+      "all-axes": {
+        "modulesOnly": 4132,
+        "withRuntime": 4978
+      }
+    },
+    "favorite,home,add,mail,pull_request": {
+      "static": 948,
+      "weight-fill": {
+        "modulesOnly": 4995,
+        "withRuntime": 5779
+      },
+      "all-axes": {
+        "modulesOnly": 15136,
+        "withRuntime": 16065
+      }
+    }
+  },
+  "styles": [
+    "outlined",
+    "rounded",
+    "sharp"
+  ]
+}

@@ -1,0 +1,27 @@
+# Pinned inputs and local Python tools
+/*.woff2
+/.venv/
+__pycache__/
+
+# Track only the six ready-to-run examples per style.
+/icons/*/*.mjs
+!/icons/*/add.mjs
+!/icons/*/favorite.mjs
+!/icons/*/handshake.mjs
+!/icons/*/home.mjs
+!/icons/*/mail.mjs
+!/icons/*/pull_request.mjs
+/icons/LICENSE
+/icons/NOTICE
+/icons/package.json
+/icons/sources.json
+
+# Local reports and examples. Snapshots live in results/.
+/check.json
+/sample-check.json
+/sizes.csv
+/sizes.json
+/timing.json
+/woff2.json
+/favorite.svg
+/react/out/

@@ -1,0 +1,280 @@
+{
+  "node": "v24.22.3",
+  "size": 24,
+  "cases": [
+    [
+      400,
+      0,
+      0,
+      48
+    ],
+    [
+      400,
+      1,
+      0,
+      48
+    ],
+    [
+      350,
+      0.5,
+      25,
+      24
+    ],
+    [
+      100,
+      0.98,
+      -50,
+      20
+    ],
+    [
+      700,
+      0.99,
+      200,
+      48
+    ],
+    [
+      567,
+      0.35,
+      -17,
+      33
+    ],
+    [
+      235,
+      0.77,
+      67,
+      21.5
+    ]
+  ],
+  "styles": {
+    "outlined": {
+      "checks": 27643,
+      "empty": 2,
+      "ligatureMismatch": 0,
+      "samePixels": 27642,
+      "overOnePixel": 0,
+      "maxAlphaSum": 16,
+      "worstImage": {
+        "style": "outlined",
+        "name": "assistant_direction",
+        "weight": 567,
+        "fillAmount": 0.35,
+        "grade": -17,
+        "opticalSize": 33
+      },
+      "differentCommands": 0,
+      "commandExample": null,
+      "maxCoordDiff": 0.001,
+      "worstCoord": {
+        "style": "outlined",
+        "name": "123",
+        "weight": 567,
+        "fillAmount": 0.35,
+        "grade": -17,
+        "opticalSize": 33
+      }
+    },
+    "rounded": {
+      "checks": 27643,
+      "empty": 1,
+      "ligatureMismatch": 0,
+      "samePixels": 27637,
+      "overOnePixel": 0,
+      "maxAlphaSum": 32,
+      "worstImage": {
+        "style": "rounded",
+        "name": "onsen",
+        "weight": 567,
+        "fillAmount": 0.35,
+        "grade": -17,
+        "opticalSize": 33
+      },
+      "differentCommands": 0,
+      "commandExample": null,
+      "maxCoordDiff": 0.001,
+      "worstCoord": {
+        "style": "rounded",
+        "name": "123",
+        "weight": 567,
+        "fillAmount": 0.35,
+        "grade": -17,
+        "opticalSize": 33
+      }
+    },
+    "sharp": {
+      "checks": 27643,
+      "empty": 2,
+      "ligatureMismatch": 0,
+      "samePixels": 27642,
+      "overOnePixel": 0,
+      "maxAlphaSum": 16,
+      "worstImage": {
+        "style": "sharp",
+        "name": "assistant_direction",
+        "weight": 567,
+        "fillAmount": 0.35,
+        "grade": -17,
+        "opticalSize": 33
+      },
+      "differentCommands": 0,
+      "commandExample": null,
+      "maxCoordDiff": 0.001,
+      "worstCoord": {
+        "style": "sharp",
+        "name": "123",
+        "weight": 567,
+        "fillAmount": 0.35,
+        "grade": -17,
+        "opticalSize": 33
+      }
+    }
+  },
+  "all": {
+    "checks": 82929,
+    "empty": 5,
+    "ligatureMismatch": 0,
+    "samePixels": 82921,
+    "overOnePixel": 0,
+    "maxAlphaSum": 32,
+    "worstImage": {
+      "style": "rounded",
+      "name": "onsen",
+      "weight": 567,
+      "fillAmount": 0.35,
+      "grade": -17,
+      "opticalSize": 33
+    },
+    "differentCommands": 0,
+    "commandExample": null,
+    "maxCoordDiff": 0.001,
+    "worstCoord": {
+      "style": "outlined",
+      "name": "123",
+      "weight": 567,
+      "fillAmount": 0.35,
+      "grade": -17,
+      "opticalSize": 33
+    }
+  },
+  "blankCases": [
+    {
+      "note": {
+        "style": "outlined",
+        "name": "timer_1",
+        "weight": 100,
+        "fillAmount": 0.98,
+        "grade": -50,
+        "opticalSize": 20
+      },
+      "probes": {
+        "24": {
+          "reference": 0,
+          "generated": 0
+        },
+        "96": {
+          "reference": 6368,
+          "generated": 6368
+        },
+        "384": {
+          "reference": 101769,
+          "generated": 101769
+        }
+      }
+    },
+    {
+      "note": {
+        "style": "outlined",
+        "name": "title",
+        "weight": 100,
+        "fillAmount": 0.98,
+        "grade": -50,
+        "opticalSize": 20
+      },
+      "probes": {
+        "24": {
+          "reference": 0,
+          "generated": 0
+        },
+        "96": {
+          "reference": 5168,
+          "generated": 5168
+        },
+        "384": {
+          "reference": 85123,
+          "generated": 85123
+        }
+      }
+    },
+    {
+      "note": {
+        "style": "rounded",
+        "name": "title",
+        "weight": 100,
+        "fillAmount": 0.98,
+        "grade": -50,
+        "opticalSize": 20
+      },
+      "probes": {
+        "24": {
+          "reference": 0,
+          "generated": 0
+        },
+        "96": {
+          "reference": 5168,
+          "generated": 5168
+        },
+        "384": {
+          "reference": 85187,
+          "generated": 85187
+        }
+      }
+    },
+    {
+      "note": {
+        "style": "sharp",
+        "name": "timer_1",
+        "weight": 100,
+        "fillAmount": 0.98,
+        "grade": -50,
+        "opticalSize": 20
+      },
+      "probes": {
+        "24": {
+          "reference": 0,
+          "generated": 0
+        },
+        "96": {
+          "reference": 6368,
+          "generated": 6368
+        },
+        "384": {
+          "reference": 101769,
+          "generated": 101769
+        }
+      }
+    },
+    {
+      "note": {
+        "style": "sharp",
+        "name": "title",
+        "weight": 100,
+        "fillAmount": 0.98,
+        "grade": -50,
+        "opticalSize": 20
+      },
+      "probes": {
+        "24": {
+          "reference": 0,
+          "generated": 0
+        },
+        "96": {
+          "reference": 5168,
+          "generated": 5168
+        },
+        "384": {
+          "reference": 85123,
+          "generated": 85123
+        }
+      }
+    }
+  ]
+}

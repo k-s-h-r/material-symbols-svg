@@ -1,0 +1,224 @@
+{
+  "node": "v24.22.3",
+  "runtime": {
+    "raw": 5937,
+    "gzip9": 2344
+  },
+  "styles": {
+    "outlined": {
+      "count": 3949,
+      "meanRaw": 3242,
+      "meanGzip9": 1390,
+      "median": 1188,
+      "p95": 3022,
+      "over2000": 784,
+      "largest": {
+        "style": "outlined",
+        "name": "handshake",
+        "raw": 12762,
+        "gzip9": 8184
+      }
+    },
+    "rounded": {
+      "count": 3949,
+      "meanRaw": 4568,
+      "meanGzip9": 1897,
+      "median": 1630,
+      "p95": 3923,
+      "over2000": 1392,
+      "largest": {
+        "style": "rounded",
+        "name": "handshake",
+        "raw": 17749,
+        "gzip9": 9561
+      }
+    },
+    "sharp": {
+      "count": 3949,
+      "meanRaw": 2725,
+      "meanGzip9": 1195,
+      "median": 976,
+      "p95": 2741,
+      "over2000": 544,
+      "largest": {
+        "style": "sharp",
+        "name": "mode_fan_2",
+        "raw": 19646,
+        "gzip9": 7372
+      }
+    }
+  },
+  "groups": {
+    "1": {
+      "names": [
+        "favorite"
+      ],
+      "modules": {
+        "raw": 4303,
+        "gzip9": 1699
+      },
+      "withRuntime": {
+        "raw": 10240,
+        "gzip9": 4139
+      },
+      "minifiedBundle": {
+        "raw": 7277,
+        "gzip9": 3339,
+        "brotli11": 3065
+      }
+    },
+    "5": {
+      "names": [
+        "favorite",
+        "home",
+        "add",
+        "mail",
+        "pull_request"
+      ],
+      "modules": {
+        "raw": 15860,
+        "gzip9": 5845
+      },
+      "withRuntime": {
+        "raw": 21797,
+        "gzip9": 8375
+      },
+      "minifiedBundle": {
+        "raw": 18608,
+        "gzip9": 7553,
+        "brotli11": 6964
+      }
+    },
+    "100": {
+      "names": [
+        "favorite",
+        "home",
+        "add",
+        "mail",
+        "pull_request",
+        "interactive_space",
+        "logout",
+        "game_stick_right",
+        "android_wifi_4_bar_question",
+        "air_purifier",
+        "notification_important",
+        "power_settings_new",
+        "perm_contact_calendar",
+        "diamond_shine",
+        "directions_railway_2",
+        "car_fan_low_mid_left",
+        "precision_manufacturing",
+        "sim_card_lock",
+        "image_aspect_ratio",
+        "mark_chat_unread",
+        "work",
+        "phone_disabled",
+        "signal_wifi_statusbar_not_connected",
+        "speed_1_75",
+        "align_flex_start",
+        "personal_bag_off",
+        "3g_mobiledata",
+        "spa",
+        "theaters",
+        "sd_card",
+        "face_down",
+        "font_download",
+        "print_landscape_short",
+        "headset_mic",
+        "group_off",
+        "video_label",
+        "filter_retrolux",
+        "travel",
+        "visibility_lock",
+        "data_thresholding",
+        "filter_8",
+        "bungalow",
+        "transit_ticket",
+        "face",
+        "brush",
+        "swipe",
+        "10k",
+        "mobile_lock_portrait",
+        "network_node",
+        "settings_accessibility",
+        "sd",
+        "settings_panorama",
+        "hangout_video_off",
+        "styler",
+        "storefront",
+        "disc_full",
+        "folder",
+        "devices_wearables",
+        "battery_0_bar",
+        "playlist_add",
+        "add_diamond",
+        "graph_4",
+        "hdr_auto",
+        "manufacturing",
+        "move_item",
+        "sports_esports",
+        "flight",
+        "shadow_add",
+        "expand_circle_up",
+        "segment",
+        "contactless",
+        "zone_person_alert",
+        "fmd_bad",
+        "service_toolbox",
+        "notification_audio_off",
+        "call_missed_outgoing",
+        "procedure",
+        "quick_reference_all",
+        "skip_previous",
+        "text_compare",
+        "stack_star",
+        "replace_image",
+        "lab_research",
+        "usb",
+        "settings_voice",
+        "iron",
+        "control_camera",
+        "subheader",
+        "cancel_schedule_send",
+        "graph_6",
+        "remove_selection",
+        "contrast_inverse",
+        "sentiment_content",
+        "manga",
+        "vignette",
+        "aspect_ratio",
+        "phone_paused",
+        "music_note_2",
+        "missing_controller",
+        "info"
+      ],
+      "modules": {
+        "raw": 332993,
+        "gzip9": 127022
+      },
+      "withRuntime": {
+        "raw": 338930,
+        "gzip9": 129599
+      },
+      "minifiedBundle": {
+        "raw": 330679,
+        "gzip9": 129291,
+        "brotli11": 115736
+      }
+    }
+  },
+  "all": {
+    "count": 11847,
+    "meanRaw": 3512,
+    "meanGzip9": 1494,
+    "median": 1266,
+    "p95": 3409,
+    "over2000": 2720,
+    "largest": {
+      "style": "rounded",
+      "name": "handshake",
+      "raw": 17749,
+      "gzip9": 9561
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "1": {
+    "names": [
+      "favorite"
+    ],
+    "static": {
+      "raw": 1760,
+      "gzip9": 744
+    },
+    "variable": {
+      "raw": 21342,
+      "gzip9": 4875
+    }
+  },
+  "5": {
+    "names": [
+      "favorite",
+      "home",
+      "add",
+      "mail",
+      "pull_request"
+    ],
+    "static": {
+      "raw": 6933,
+      "gzip9": 2371
+    },
+    "variable": {
+      "raw": 81171,
+      "gzip9": 15930
+    }
+  }
+}

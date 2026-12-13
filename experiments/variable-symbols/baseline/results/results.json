@@ -1,0 +1,426 @@
+{
+  "count": 3949,
+  "missingGitHub": [
+    "ai_glasses",
+    "ai_glasses_sound",
+    "beam_high",
+    "beam_low",
+    "beam_mid",
+    "chess_queen_off",
+    "contrast_auto",
+    "contrast_inverse",
+    "contrast_inverse_auto",
+    "devices_2",
+    "document_share_off",
+    "frame_person_2",
+    "input_search",
+    "mail_gear",
+    "mail_person",
+    "mirror_stack",
+    "print_landscape_long",
+    "print_landscape_short",
+    "print_portrait_long",
+    "print_portrait_short",
+    "pull_request",
+    "touch_double_2_hold"
+  ],
+  "styles": {
+    "outlined": {
+      "valid": 15796,
+      "empty": [],
+      "mismatch": [],
+      "customValid": 3949,
+      "sameFill": 1360,
+      "switchId": 2572,
+      "kitErrors": [],
+      "fallback": 0,
+      "diff": {
+        "hb48": {
+          "count": 7898,
+          "identical": 7863,
+          "withinOne": 7898,
+          "median": 0,
+          "p95": 0,
+          "worst": [
+            [
+              0.1255,
+              "outlined/tools_power_drill-fill"
+            ],
+            [
+              0.1255,
+              "outlined/tools_power_drill"
+            ],
+            [
+              0.1255,
+              "outlined/sheets_rtl-fill"
+            ],
+            [
+              0.1255,
+              "outlined/sheets_rtl"
+            ],
+            [
+              0.1255,
+              "outlined/lock_open_circle-fill"
+            ]
+          ]
+        },
+        "hb24": {
+          "count": 7898,
+          "identical": 65,
+          "withinOne": 109,
+          "median": 28.7804,
+          "p95": 57.4157,
+          "worst": [
+            [
+              202.2902,
+              "outlined/photo_auto_merge"
+            ],
+            [
+              164.9804,
+              "outlined/auto_awesome_motion"
+            ],
+            [
+              163.498,
+              "outlined/photo_auto_merge-fill"
+            ],
+            [
+              149.0706,
+              "outlined/stacked_inbox"
+            ],
+            [
+              143.1373,
+              "outlined/dynamic_feed-fill"
+            ]
+          ]
+        },
+        "fontkit48": {
+          "count": 7898,
+          "identical": 7043,
+          "withinOne": 7894,
+          "median": 0,
+          "p95": 0.0627,
+          "worst": [
+            [
+              1.6314,
+              "outlined/clock_loader_10-fill"
+            ],
+            [
+              1.6314,
+              "outlined/clock_loader_10"
+            ],
+            [
+              1.5686,
+              "outlined/money_range-fill"
+            ],
+            [
+              1.5059,
+              "outlined/money_range"
+            ],
+            [
+              0.8627,
+              "outlined/outpatient_med"
+            ]
+          ]
+        }
+      }
+    },
+    "rounded": {
+      "valid": 15796,
+      "empty": [],
+      "mismatch": [],
+      "customValid": 3949,
+      "sameFill": 1341,
+      "switchId": 2572,
+      "kitErrors": [
+        [
+          "rounded/okonomiyaki",
+          "Cannot read properties of undefined (reading 'call')"
+        ]
+      ],
+      "fallback": 0,
+      "diff": {
+        "hb48": {
+          "count": 7898,
+          "identical": 7844,
+          "withinOne": 7898,
+          "median": 0,
+          "p95": 0,
+          "worst": [
+            [
+              0.1882,
+              "rounded/wifi_proxy"
+            ],
+            [
+              0.1255,
+              "rounded/tools_power_drill-fill"
+            ],
+            [
+              0.1255,
+              "rounded/tools_power_drill"
+            ],
+            [
+              0.1255,
+              "rounded/sheets_rtl-fill"
+            ],
+            [
+              0.1255,
+              "rounded/sheets_rtl"
+            ]
+          ]
+        },
+        "hb24": {
+          "count": 7898,
+          "identical": 25,
+          "withinOne": 72,
+          "median": 28.2588,
+          "p95": 56.6353,
+          "worst": [
+            [
+              199.851,
+              "rounded/photo_auto_merge"
+            ],
+            [
+              163.7412,
+              "rounded/auto_awesome_motion"
+            ],
+            [
+              162.8706,
+              "rounded/photo_auto_merge-fill"
+            ],
+            [
+              148.3882,
+              "rounded/stacked_inbox"
+            ],
+            [
+              141.8824,
+              "rounded/dynamic_feed-fill"
+            ]
+          ]
+        },
+        "fontkit48": {
+          "count": 7897,
+          "identical": 6459,
+          "withinOne": 7895,
+          "median": 0,
+          "p95": 0.1255,
+          "worst": [
+            [
+              1.6314,
+              "rounded/clock_loader_10-fill"
+            ],
+            [
+              1.6314,
+              "rounded/clock_loader_10"
+            ],
+            [
+              0.7529,
+              "rounded/pets-fill"
+            ],
+            [
+              0.7529,
+              "rounded/pets"
+            ],
+            [
+              0.7451,
+              "rounded/reset_brightness-fill"
+            ]
+          ]
+        }
+      }
+    },
+    "sharp": {
+      "valid": 15796,
+      "empty": [],
+      "mismatch": [],
+      "customValid": 3949,
+      "sameFill": 1357,
+      "switchId": 2572,
+      "kitErrors": [],
+      "fallback": 0,
+      "diff": {
+        "hb48": {
+          "count": 7898,
+          "identical": 7877,
+          "withinOne": 7898,
+          "median": 0,
+          "p95": 0,
+          "worst": [
+            [
+              0.1255,
+              "sharp/hdr_plus_off"
+            ],
+            [
+              0.1216,
+              "sharp/frame_inspect-fill"
+            ],
+            [
+              0.1216,
+              "sharp/frame_inspect"
+            ],
+            [
+              0.0627,
+              "sharp/toys_and_games"
+            ],
+            [
+              0.0627,
+              "sharp/pedal_bike"
+            ]
+          ]
+        },
+        "hb24": {
+          "count": 7898,
+          "identical": 92,
+          "withinOne": 139,
+          "median": 28.6549,
+          "p95": 56.9765,
+          "worst": [
+            [
+              205.0275,
+              "sharp/photo_auto_merge"
+            ],
+            [
+              168.2392,
+              "sharp/photo_auto_merge-fill"
+            ],
+            [
+              165.4745,
+              "sharp/auto_awesome_motion"
+            ],
+            [
+              148.451,
+              "sharp/stacked_inbox"
+            ],
+            [
+              143.498,
+              "sharp/dynamic_feed-fill"
+            ]
+          ]
+        },
+        "fontkit48": {
+          "count": 7898,
+          "identical": 7215,
+          "withinOne": 7895,
+          "median": 0,
+          "p95": 0.0627,
+          "worst": [
+            [
+              1.6314,
+              "sharp/clock_loader_10-fill"
+            ],
+            [
+              1.6314,
+              "sharp/clock_loader_10"
+            ],
+            [
+              1.5686,
+              "sharp/money_range-fill"
+            ],
+            [
+              0.8627,
+              "sharp/outpatient_med-fill"
+            ],
+            [
+              0.8627,
+              "sharp/outpatient_med"
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "differences": {
+    "hb48": {
+      "count": 23694,
+      "identical": 23584,
+      "withinOne": 23694,
+      "median": 0,
+      "p95": 0,
+      "worst": [
+        [
+          0.1882,
+          "rounded/wifi_proxy"
+        ],
+        [
+          0.1255,
+          "sharp/hdr_plus_off"
+        ],
+        [
+          0.1255,
+          "rounded/tools_power_drill-fill"
+        ],
+        [
+          0.1255,
+          "rounded/tools_power_drill"
+        ],
+        [
+          0.1255,
+          "rounded/sheets_rtl-fill"
+        ]
+      ]
+    },
+    "hb24": {
+      "count": 23694,
+      "identical": 182,
+      "withinOne": 320,
+      "median": 28.549,
+      "p95": 56.9804,
+      "worst": [
+        [
+          205.0275,
+          "sharp/photo_auto_merge"
+        ],
+        [
+          202.2902,
+          "outlined/photo_auto_merge"
+        ],
+        [
+          199.851,
+          "rounded/photo_auto_merge"
+        ],
+        [
+          168.2392,
+          "sharp/photo_auto_merge-fill"
+        ],
+        [
+          165.4745,
+          "sharp/auto_awesome_motion"
+        ]
+      ]
+    },
+    "fontkit48": {
+      "count": 23693,
+      "identical": 20717,
+      "withinOne": 23684,
+      "median": 0,
+      "p95": 0.1216,
+      "worst": [
+        [
+          1.6314,
+          "sharp/clock_loader_10-fill"
+        ],
+        [
+          1.6314,
+          "sharp/clock_loader_10"
+        ],
+        [
+          1.6314,
+          "rounded/clock_loader_10-fill"
+        ],
+        [
+          1.6314,
+          "rounded/clock_loader_10"
+        ],
+        [
+          1.6314,
+          "outlined/clock_loader_10-fill"
+        ]
+      ]
+    }
+  },
+  "custom": {
+    "wght": 350,
+    "FILL": 0.5,
+    "GRAD": 25,
+    "opsz": 24
+  }
+}

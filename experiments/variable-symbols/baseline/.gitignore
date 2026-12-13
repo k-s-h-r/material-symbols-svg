@@ -1,0 +1,6 @@
+/all-axes/
+/weight-fill/
+/examples/
+/component.mjs
+/*.json
+!/package.json

@@ -1,0 +1,9 @@
+Material Symbols
+Copyright 2026 Google LLC. All Rights Reserved.
+https://github.com/google/material-design-icons
+Apache License, Version 2.0 (see LICENSE).
+
+This prototype converts Material Symbols version 2.989 (Outlined, Rounded
+and Sharp) into independently importable data modules for generating SVG
+path outlines. The glyph data has been extracted, compacted and re-encoded.
+Original font URLs and SHA-256 hashes are in sources.json.
