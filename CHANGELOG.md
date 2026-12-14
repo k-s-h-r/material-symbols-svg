@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.19.5] - 2026-12-14
+
 ## [0.19.4] - 2026-12-13
 
 ### Updated package READMEs
@@ -434,7 +436,8 @@ The default weight remains 400. No migration or configuration changes are requir
 ### Internal
 - Add automatic version management system
 
-[Unreleased]: https://github.com/k-s-h-r/material-symbols-svg/compare/v0.19.4...HEAD
+[Unreleased]: https://github.com/k-s-h-r/material-symbols-svg/compare/v0.19.5...HEAD
+[0.19.5]: https://github.com/k-s-h-r/material-symbols-svg/compare/v0.19.4...v0.19.5
 [0.19.4]: https://github.com/k-s-h-r/material-symbols-svg/compare/v0.19.3...v0.19.4
 [0.19.3]: https://github.com/k-s-h-r/material-symbols-svg/compare/v0.19.2...v0.19.3
 [0.19.2]: https://github.com/k-s-h-r/material-symbols-svg/compare/v0.19.0...v0.19.2
