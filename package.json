@@ -90,6 +90,6 @@
     "tsx": "^4.21.0",
     "typescript": "^5.3.3",
     "typescript-native": "npm:typescript@7.0.2",
-    "vite": "7.3.7"
+    "vite": "7.3.8"
   }
 }
