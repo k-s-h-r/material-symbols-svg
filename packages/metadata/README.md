@@ -87,7 +87,7 @@ type IconPathData = Partial<Record<Style, { outline: Paths; fill: Paths }>>;
 ## Component packages
 
 <!-- generated:packages -->
-[React](https://www.npmjs.com/package/@material-symbols-svg/react) · [React Native](https://www.npmjs.com/package/@material-symbols-svg/react-native) · [Vue](https://www.npmjs.com/package/@material-symbols-svg/vue) · [Svelte](https://www.npmjs.com/package/@material-symbols-svg/svelte) · [Solid 2](https://www.npmjs.com/package/@material-symbols-svg/solid) · [Astro](https://www.npmjs.com/package/@material-symbols-svg/astro)
+[React](https://www.npmjs.com/package/@material-symbols-svg/react) · [React Native](https://www.npmjs.com/package/@material-symbols-svg/react-native) · [Vue](https://www.npmjs.com/package/@material-symbols-svg/vue) · [Svelte](https://www.npmjs.com/package/@material-symbols-svg/svelte) · [Solid](https://www.npmjs.com/package/@material-symbols-svg/solid) · [Astro](https://www.npmjs.com/package/@material-symbols-svg/astro)
 <!-- /generated:packages -->
 
 ## License

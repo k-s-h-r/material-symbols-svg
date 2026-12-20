@@ -1,4 +1,4 @@
-# Material Symbols SVG for Solid 2
+# Material Symbols SVG for Solid
 
 Render Google Material Symbols as inline SVGs in the browser or on the server. Use this package in a Solid 2 project with `solid-js` and `@solidjs/web` installed.
 
@@ -106,4 +106,4 @@ A root or weight import can make the dev server process the entire catalog. If s
 
 ## License
 
-[Apache-2.0](https://github.com/k-s-h-r/material-symbols-svg/blob/main/LICENSE). Icons by [Google Material Symbols](https://fonts.google.com/icons). Component design inspired by [Lucide](https://lucide.dev/).
+[Apache-2.0](https://github.com/k-s-h-r/material-symbols-svg/blob/main/LICENSE). Icons by [Google Material Symbols](https://fonts.google.com/icons).

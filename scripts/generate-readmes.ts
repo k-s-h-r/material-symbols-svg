@@ -10,7 +10,7 @@ const labels: Record<Framework | 'metadata', string> = {
   'react-native': 'React Native',
   vue: 'Vue',
   svelte: 'Svelte',
-  solid: 'Solid 2',
+  solid: 'Solid',
   astro: 'Astro',
   metadata: 'Metadata',
 };
